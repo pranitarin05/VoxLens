@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"on-secondary-container":"#00374d","surface-container-low":"#181b25","on-primary-fixed":"#07006c","secondary-container":"#00a6e0","inverse-surface":"#dfe2ef","on-background":"#dfe2ef","tertiary-fixed-dim":"#4edea3","primary":"#c0c1ff","secondary":"#7bd0ff","surface-variant":"#31353f","tertiary-container":"#00885d","inverse-primary":"#494bd6","primary-fixed-dim":"#c0c1ff","on-primary-fixed-variant":"#2f2ebe","on-secondary-fixed-variant":"#004c69","on-error-container":"#ffdad6","on-primary-container":"#0d0096","secondary-fixed":"#c4e7ff","surface-container-highest":"#31353f","on-tertiary-container":"#000703","surface-container":"#1c1f29","surface-container-high":"#262a34","tertiary-fixed":"#6ffbbe","surface":"#0f131c","on-tertiary-fixed":"#002113","error-container":"#93000a","on-error":"#690005","inverse-on-surface":"#2c303a","on-secondary":"#00354a","outline":"#908fa0","surface-container-lowest":"#0a0e17","primary-fixed":"#e1e0ff","primary-container":"#8083ff","background":"#0f131c","on-primary":"#1000a9","on-tertiary-fixed-variant":"#005236","secondary-fixed-dim":"#7bd0ff","error":"#ffb4ab","on-surface":"#dfe2ef","surface-dim":"#0f131c","on-surface-variant":"#c7c4d7","on-tertiary":"#003824","outline-variant":"#464554","surface-tint":"#c0c1ff","surface-bright":"#353943","tertiary":"#4edea3","on-secondary-fixed":"#001e2c"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"gutter":"1rem","space-sm":"0.5rem","space-lg":"1.25rem","margin-mobile":"1rem","gutter-compact":"0.5rem","margin":"1.5rem","space-md":"0.75rem","space-xs":"0.25rem","space-xl":"2rem"},"fontFamily":{"body-lg":["JetBrains Mono"],"label-md":["JetBrains Mono"],"body-md":["JetBrains Mono"],"label-sm":["JetBrains Mono"],"headline-lg":["Inter"],"body-sm":["JetBrains Mono"],"headline-xl":["Inter"],"headline-md":["Inter"],"label-xs":["JetBrains Mono"],"headline-lg-mobile":["Inter"]},"fontSize":{"body-lg":["0.9375rem",{"lineHeight":"1.5rem","fontWeight":"400"}],"label-md":["0.8125rem",{"lineHeight":"1.25rem","letterSpacing":"0.01em","fontWeight":"500"}],"body-md":["0.8125rem",{"lineHeight":"1.25rem","fontWeight":"400"}],"label-sm":["0.6875rem",{"lineHeight":"1rem","letterSpacing":"0.02em","fontWeight":"500"}],"headline-lg":["1.75rem",{"lineHeight":"2.25rem","letterSpacing":"-0.02em","fontWeight":"600"}],"body-sm":["0.75rem",{"lineHeight":"1.125rem","fontWeight":"400"}],"headline-xl":["2.25rem",{"lineHeight":"2.75rem","letterSpacing":"-0.025em","fontWeight":"600"}],"headline-md":["1.25rem",{"lineHeight":"1.75rem","letterSpacing":"-0.015em","fontWeight":"500"}],"label-xs":["0.625rem",{"lineHeight":"0.875rem","letterSpacing":"0.04em","fontWeight":"500"}],"headline-lg-mobile":["1.375rem",{"lineHeight":"1.75rem","letterSpacing":"-0.015em","fontWeight":"600"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container"><aside class="fixed left-0 top-0 h-full w-60 bg-surface-container-lowest z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.4)]"><div class="flex flex-col"><div class="h-14 px-margin flex items-center justify-between bg-surface-container-low/50"><div class="flex items-center gap-space-sm"><div class="relative flex items-center justify-center w-7 h-7 rounded bg-surface-container-high text-secondary"><span class="material-symbols-outlined text-[18px]">terminal</span><span class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-secondary ring-2 ring-surface-container-lowest animate-pulse"></span></div><span class="font-headline-md text-headline-md font-semibold tracking-tight text-on-surface">VoxLens</span></div><span class="px-1.5 py-0.5 rounded bg-surface-container-high text-secondary-fixed-dim font-label-xs text-label-xs uppercase tracking-wider">v2.4-prod</span></div><div class="px-margin pt-space-md pb-space-xs"><span class="font-label-xs text-label-xs uppercase tracking-wider text-outline">Workspaces &amp; Engine</span></div><nav class="flex flex-col gap-0.5 px-space-sm" data-active-classes="bg-surface-container-high text-primary font-semibold"><a aria-current="page" class="flex items-center justify-between px-space-md py-space-sm rounded transition-colors group bg-surface-container-high text-primary font-semibold" data-path="overview" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px] text-outline group-hover:text-primary transition-colors">grid_view</span><span>Overview</span></div><span class="font-label-xs text-label-xs text-outline opacity-70">⌘1</span></a><a class="flex items-center justify-between px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-body-md text-body-md group" data-path="aspects" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px] text-outline group-hover:text-primary transition-colors">layers</span><span>Aspects</span></div><span class="font-label-xs text-label-xs text-outline opacity-70">⌘2</span></a><a class="flex items-center justify-between px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-body-md text-body-md group" data-path="ask-rag-sql" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px] text-outline group-hover:text-primary transition-colors">auto_awesome</span><span>Ask (RAG + SQL)</span></div><span class="font-label-xs text-label-xs text-outline opacity-70">⌘3</span></a><a class="flex items-center justify-between px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-body-md text-body-md group" data-path="models" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px] text-outline group-hover:text-primary transition-colors">memory</span><span>Models</span></div><span class="font-label-xs text-label-xs text-outline opacity-70">⌘4</span></a><a class="flex items-center justify-between px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-body-md text-body-md group" data-path="drift-monitoring" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px] text-outline group-hover:text-primary transition-colors">radar</span><span>Drift Monitoring</span></div><span class="font-label-xs text-label-xs text-outline opacity-70">⌘5</span></a><a class="flex items-center justify-between px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-body-md text-body-md group" data-path="live-demo" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px] text-outline group-hover:text-primary transition-colors">play_circle</span><span>Live Demo</span></div><span class="font-label-xs text-label-xs text-outline opacity-70">⌘6</span></a></nav></div><div class="p-space-md m-space-sm rounded bg-surface-container-low/70 flex flex-col gap-space-sm"><div class="flex items-center justify-between"><span class="font-label-xs text-label-xs uppercase text-outline tracking-wider">Active Cluster</span><div class="flex items-center gap-1.5"><span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-tertiary"></span></span><span class="font-body-sm text-body-sm text-tertiary">us-east-2a</span></div></div><div class="flex flex-col gap-1 font-body-sm text-body-sm text-on-surface-variant"><div class="flex items-center justify-between"><span class="text-outline">HNSW Vector DB</span><span class="text-on-surface">200k vect</span></div><div class="flex items-center justify-between"><span class="text-outline">DistilBERT Serving</span><span class="text-secondary">p95: 14ms</span></div></div><div class="mt-space-xs pt-space-xs flex items-center justify-between text-outline font-label-xs text-label-xs"><span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">lock</span> mTLS Strict</span><span>TLSv1.3</span></div></div></aside><div class="pl-60 min-h-screen flex flex-col bg-surface"><header class="fixed top-0 left-60 right-0 h-14 bg-surface-container-lowest/80 backdrop-blur-xl z-40 flex items-center justify-between px-margin shadow-[0_1px_8px_rgba(0,0,0,0.3)]"><div class="flex items-center gap-space-sm font-label-sm text-label-sm text-outline"><span class="hover:text-on-surface transition-colors cursor-pointer uppercase tracking-wider">WORKSPACE</span><span class="text-outline-variant">/</span><span class="hover:text-on-surface transition-colors cursor-pointer text-on-surface-variant">vo-intelligence</span><span class="text-outline-variant">/</span><span class="text-primary font-medium flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span>prod-stream</span></div><div class="flex items-center gap-space-md"><div class="hidden xl:flex items-center gap-space-sm"><div class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-low text-on-surface font-label-xs text-label-xs"><span class="w-2 h-2 rounded-full bg-tertiary shadow-[0_0_8px_rgba(78,222,163,0.8)]"></span><span class="tracking-wider uppercase text-outline">HEALTH:</span><span class="text-tertiary font-semibold">OK</span></div><div class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-low text-on-surface font-label-xs text-label-xs"><span class="material-symbols-outlined text-[14px] text-secondary">database</span><span class="text-outline">VDB:</span><span class="text-on-surface font-body-sm text-body-sm">qdrant-prod</span></div><div class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-low text-on-surface font-label-xs text-label-xs"><span class="material-symbols-outlined text-[14px] text-primary">neurology</span><span class="text-outline">MODEL:</span><span class="text-on-surface font-body-sm text-body-sm">roberta-l-v4.2 / distilbert-quant</span></div><div class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-low text-on-surface font-label-xs text-label-xs"><span class="material-symbols-outlined text-[14px] text-tertiary animate-spin">sync</span><span class="text-outline">DAG:</span><span class="text-tertiary font-body-sm text-body-sm">voc_daily [04:00 UTC]</span></div></div><div class="flex items-center gap-space-sm pl-space-sm"><button class="w-8 h-8 rounded bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined text-[18px]">search</span></button><button class="w-8 h-8 rounded bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors relative"><span class="material-symbols-outlined text-[18px]">notifications</span><span class="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-primary"></span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-space-xs"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-14 bg-surface flex-1 px-margin py-margin"><div class="flex flex-col w-full gap-space-lg">
+<!-- TOP SECTION CONTROLS & HEADER -->
+<div class="flex flex-col xl:flex-row xl:items-end justify-between gap-space-md pb-space-xs">
+<div class="flex flex-col gap-1 min-w-0">
+<div class="flex items-center gap-space-sm font-label-xs text-label-xs text-secondary tracking-widest uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary shadow-[0_0_8px_rgba(123,208,255,0.8)]"></span>
+<span>01 // SYSTEM TELEMETRY &amp; INGESTION</span>
+<span class="text-outline-variant">::</span>
+<span class="text-outline">SYNCHRONIZED REALTIME</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight font-semibold flex items-center gap-space-sm">
+        Executive Review Intelligence
+        <span class="px-2 py-0.5 rounded bg-surface-container text-tertiary font-label-xs text-label-xs font-medium border-0 tracking-wider">LIVE FEED</span>
+</h1>
+</div>
+<!-- Toolbar controls -->
+<div class="flex flex-wrap items-center gap-space-sm font-body-sm text-body-sm">
+<!-- Time Range Select -->
+<div class="flex items-center gap-2 px-space-md py-1.5 rounded bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors cursor-pointer shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-secondary">date_range</span>
+<span class="font-medium text-on-surface">30D Window</span>
+<span class="text-outline font-label-xs text-label-xs">(Oct 12 – Nov 11)</span>
+<span class="material-symbols-outlined text-[14px] text-outline ml-1">expand_more</span>
+</div>
+<!-- Granularity Segmented Control -->
+<div class="flex items-center p-0.5 rounded bg-surface-container-lowest shadow-sm">
+<button class="px-2.5 py-1 rounded bg-surface-container-high text-primary font-medium transition-all shadow-sm">Day</button>
+<button class="px-2.5 py-1 rounded text-outline hover:text-on-surface transition-all">Week</button>
+<button class="px-2.5 py-1 rounded text-outline hover:text-on-surface transition-all">Month</button>
+</div>
+<!-- Action Button -->
+<button class="flex items-center gap-1.5 px-space-md py-1.5 rounded bg-primary text-on-primary font-label-sm text-label-sm font-medium hover:bg-primary-fixed-dim transition-all shadow-sm">
+<span class="material-symbols-outlined text-[16px]">file_download</span>
+<span>Export Parquet</span>
+<span class="font-label-xs text-label-xs opacity-75 ml-1">⌥E</span>
+</button>
+</div>
+</div>
+<!-- 3 COMPACT HIGH-DENSITY KPI CARDS -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- CARD 1: INGESTED REVIEWS -->
+<div class="flex flex-col justify-between p-space-lg rounded bg-surface-container-low shadow-sm hover:bg-surface-container transition-all group relative overflow-hidden">
+<div class="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-secondary/80 to-transparent"></div>
+<div>
+<div class="flex items-center justify-between font-label-xs text-label-xs text-outline uppercase tracking-wider mb-space-xs">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-secondary">dataset</span>
+            INGESTED REVIEWS (30D)
+          </span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-tertiary flex items-center gap-0.5 font-semibold">
+<span class="material-symbols-outlined text-[12px]">trending_up</span>+12.4%
+          </span>
+</div>
+<div class="flex items-baseline justify-between">
+<div class="font-headline-xl text-headline-xl text-on-surface font-semibold tracking-tight">214,890</div>
+<!-- Mini SVG Sparkline -->
+<div class="w-24 h-8">
+<svg class="w-full h-full text-secondary" fill="none" viewbox="0 0 100 32">
+<path d="M0 24 L14 20 L28 26 L42 14 L56 18 L70 9 L84 13 L100 4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M0 24 L14 20 L28 26 L42 14 L56 18 L70 9 L84 13 L100 4 V32 H0 Z" fill="currentColor" fill-opacity="0.1"></path>
+</svg>
+</div>
+</div>
+</div>
+<div class="pt-space-md mt-space-sm flex flex-col gap-0.5 bg-surface-container-lowest/40 -mx-space-lg -mb-space-lg p-space-md">
+<div class="flex items-center justify-between text-outline font-label-xs text-label-xs">
+<span>INDEXED CAPACITY</span>
+<span class="text-tertiary">pgvector / Qdrant OK</span>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant truncate">
+          200,000+ indexed <span class="text-outline">/</span> avg 7,163 docs/day
+        </div>
+</div>
+</div>
+<!-- CARD 2: SENTIMENT BREAKDOWN -->
+<div class="flex flex-col justify-between p-space-lg rounded bg-surface-container-low shadow-sm hover:bg-surface-container transition-all relative overflow-hidden">
+<div class="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-tertiary/80 to-transparent"></div>
+<div>
+<div class="flex items-center justify-between font-label-xs text-label-xs text-outline uppercase tracking-wider mb-space-xs">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-tertiary">pie_chart</span>
+            SENTIMENT BREAKDOWN
+          </span>
+<span class="text-on-surface font-label-xs text-label-xs">NSS: <span class="text-tertiary font-bold">+56</span></span>
+</div>
+<div class="flex items-baseline gap-2">
+<div class="font-headline-xl text-headline-xl text-on-surface font-semibold tracking-tight">68.4%</div>
+<span class="font-label-sm text-label-sm text-tertiary uppercase font-medium">POSITIVE</span>
+</div>
+</div>
+<!-- Segmented Bar -->
+<div class="my-space-xs flex flex-col gap-1.5">
+<div class="h-2 w-full bg-surface-container-lowest rounded overflow-hidden flex">
+<div class="bg-secondary h-full" style="width: 68.4%"></div>
+<div class="bg-outline h-full" style="width: 19.2%"></div>
+<div class="bg-error h-full" style="width: 12.4%"></div>
+</div>
+<div class="flex items-center justify-between font-label-xs text-label-xs">
+<span class="text-secondary flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>Pos 68.4%</span>
+<span class="text-outline flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-outline"></span>Neu 19.2%</span>
+<span class="text-error flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-error"></span>Neg 12.4%</span>
+</div>
+</div>
+<div class="pt-space-md mt-space-sm flex items-center justify-between bg-surface-container-lowest/40 -mx-space-lg -mb-space-lg p-space-md font-body-sm text-body-sm">
+<span class="text-outline">Net Sentiment Index</span>
+<span class="text-on-surface font-medium">Strongly Favorable</span>
+</div>
+</div>
+<!-- CARD 3: ACTIVE INFERENCE ENGINE -->
+<div class="flex flex-col justify-between p-space-lg rounded bg-surface-container-low shadow-sm hover:bg-surface-container transition-all relative overflow-hidden">
+<div class="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-primary/80 to-transparent"></div>
+<div>
+<div class="flex items-center justify-between font-label-xs text-label-xs text-outline uppercase tracking-wider mb-space-xs">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-primary">memory</span>
+            ACTIVE INFERENCE ENGINE
+          </span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-primary font-label-xs text-label-xs font-semibold">@production</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<div class="font-headline-lg text-headline-lg text-on-surface font-semibold tracking-tight truncate">DistilBERT-v4.2</div>
+<span class="flex h-2 w-2 relative">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-2 py-space-xs my-space-xs bg-surface-container-lowest/60 rounded px-2.5">
+<div class="flex flex-col">
+<span class="font-label-xs text-label-xs text-outline">LATENCY p95</span>
+<span class="font-body-sm text-body-sm text-secondary font-semibold">14.2ms</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-xs text-label-xs text-outline">MACRO-F1</span>
+<span class="font-body-sm text-body-sm text-tertiary font-semibold">0.942</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-xs text-label-xs text-outline">UNIT COST</span>
+<span class="font-body-sm text-body-sm text-on-surface font-semibold">$0.018<span class="text-outline text-label-xs">/1k</span></span>
+</div>
+</div>
+<div class="pt-space-md mt-space-sm flex items-center justify-between bg-surface-container-lowest/40 -mx-space-lg -mb-space-lg p-space-md font-body-sm text-body-sm">
+<span class="text-outline">FP16 TensorRT</span>
+<span class="text-tertiary font-label-xs text-label-xs flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">bolt</span> 0% Quant Loss
+        </span>
+</div>
+</div>
+</div>
+<!-- MAIN SPLIT GRID -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- LEFT WIDE COLUMN: SENTIMENT VOLUME TRAJECTORY (8 cols) -->
+<div class="lg:col-span-8 flex flex-col rounded bg-surface-container-low p-space-lg shadow-sm gap-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">stacked_bar_chart</span>
+<span class="font-headline-md text-headline-md text-on-surface font-semibold tracking-tight">Sentiment Volume Trajectory</span>
+</div>
+<span class="font-body-sm text-body-sm text-outline mt-0.5">Ingestion epochs aggregated by weekly inference buckets (W01–W12)</span>
+</div>
+<!-- Legend Pills -->
+<div class="flex items-center gap-space-sm font-label-xs text-label-xs">
+<div class="flex items-center gap-1.5 px-2 py-1 rounded bg-surface-container-lowest">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="text-on-surface">Positive</span>
+</div>
+<div class="flex items-center gap-1.5 px-2 py-1 rounded bg-surface-container-lowest">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+<span class="text-on-surface">Neutral</span>
+</div>
+<div class="flex items-center gap-1.5 px-2 py-1 rounded bg-surface-container-lowest">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span class="text-on-surface">Negative</span>
+</div>
+</div>
+</div>
+<!-- STACKED BAR CHART VISUALIZATION (Tailwind + CSS-driven bar stacks) -->
+<div class="relative w-full pt-4 pb-2">
+<!-- Interactive Tooltip Overlay (Mock state: Epoch W08) -->
+<div class="hidden md:flex absolute top-2 right-12 z-20 items-center gap-space-sm bg-surface-container-highest px-3 py-1.5 rounded shadow-lg">
+<span class="font-label-xs text-label-xs text-primary font-bold">W08 ACTIVE:</span>
+<span class="font-body-sm text-body-sm text-on-surface">20,410 total</span>
+<span class="font-label-xs text-label-xs text-secondary">Pos 74%</span>
+<span class="font-label-xs text-label-xs text-outline">Neu 16%</span>
+<span class="font-label-xs text-label-xs text-error">Neg 10%</span>
+</div>
+<!-- Chart Grid Lines -->
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none opacity-20 pb-8">
+<div class="w-full h-px bg-outline"></div>
+<div class="w-full h-px bg-outline"></div>
+<div class="w-full h-px bg-outline"></div>
+<div class="w-full h-px bg-outline"></div>
+</div>
+<!-- The 12 epoch bars -->
+<div class="relative z-10 grid grid-cols-12 gap-1.5 sm:gap-3 h-56 items-end pb-8">
+<!-- W01 -->
+<div class="flex flex-col items-center h-full justify-end group cursor-pointer">
+<div class="w-full flex flex-col-reverse rounded-sm overflow-hidden h-[55%] group-hover:brightness-125 transition-all">
+<div class="bg-secondary h-[65%] w-full"></div>
+<div class="bg-outline h-[22%] w-full"></div>
+<div class="bg-error h-[13%] w-full"></div>
+</div>
+<span class="mt-2 font-label-xs text-label-xs text-outline group-hover:text-primary">W01</span>
+</div>
+<!-- W02 -->
+<div class="flex flex-col items-center h-full justify-end group cursor-pointer">
+<div class="w-full flex flex-col-reverse rounded-sm overflow-hidden h-[62%] group-hover:brightness-125 transition-all">
+<div class="bg-secondary h-[68%] w-full"></div>
+<div class="bg-outline h-[19%] w-full"></div>
+<div class="bg-error h-[13%] w-full"></div>
+</div>
+<span class="mt-2 font-label-xs text-label-xs text-outline group-hover:text-primary">W02</span>
+</div>
+<!-- W03 -->
+<div class="flex flex-col items-center h-full justify-end group cursor-pointer">
+<div class="w-full flex flex-col-reverse rounded-sm overflow-hidden h-[68%] group-hover:brightness-125 transition-all">
+<div class="bg-secondary h-[64%] w-full"></div>
+<div class="bg-outline h-[20%] w-full"></div>
+<div class="bg-error h-[16%] w-full"></div>
+</div>
+<span class="mt-2 font-label-xs text-label-xs text-outline group-hover:text-primary">W03</span>
+</div>
+<!-- W04 -->
+<div class="flex flex-col items-center h-full justify-end group cursor-pointer">
+<div class="w-full flex flex-col-reverse rounded-sm overflow-hidden h-[74%] group-hover:brightness-125 transition-all">
+<div class="bg-secondary h-[70%] w-full"></div>
+<div class="bg-outline h-[18%] w-full"></div>
+<div class="bg-error h-[12%] w-full"></div>
+</div>
+<span class="mt-2 font-label-xs text-label-xs text-outline group-hover:text-primary">W04</span>
+</div>
+<!-- W05 -->
+<div class="flex flex-col items-center h-full justify-end group cursor-pointer">
+<div class="w-full flex flex-col-reverse rounded-sm overflow-hidden h-[60%] group-hover:brightness-125 transition-all">
+<div class="bg-secondary h-[58%] w-full"></div>
+<div class="bg-outline h-[24%] w-full"></div>
+<div class="bg-error h-[18%] w-full"></div>
+</div>
+<span class="mt-2 font-label-xs text-label-xs text-outline group-hover:text-primary">W05</span>
+</div>
+<!-- W06 -->
+<div class="flex flex-col items-center h-full justify-end group cursor-pointer">
+<div class="w-full flex flex-col-reverse rounded-sm overflow-hidden h-[78%] group-hover:brightness-125 transition-all">
+<div class="bg-secondary h-[69%] w-full"></div>
+<div class="bg-outline h-[18%] w-full"></div>
+<div class="bg-error h-[13%] w-full"></div>
+</div>
+<span class="mt-2 font-label-xs text-label-xs text-outline group-hover:text-primary">W06</span>
+</div>
+<!-- W07 -->
+<div class="flex flex-col items-center h-full justify-end group cursor-pointer">
+<div class="w-full flex flex-col-reverse rounded-sm overflow-hidden h-[82%] group-hover:brightness-125 transition-all">
+<div class="bg-secondary h-[71%] w-full"></div>
+<div class="bg-outline h-[18%] w-full"></div>
+<div class="bg-error h-[11%] w-full"></div>
+</div>
+<span class="mt-2 font-label-xs text-label-xs text-outline group-hover:text-primary">W07</span>
+</div>
+<!-- W08 (Highlighted) -->
+<div class="flex flex-col items-center h-full justify-end group cursor-pointer relative">
+<div class="w-full flex flex-col-reverse rounded-sm overflow-hidden h-[95%] shadow-[0_0_12px_rgba(123,208,255,0.4)] transition-all">
+<div class="bg-secondary h-[74%] w-full"></div>
+<div class="bg-outline h-[16%] w-full"></div>
+<div class="bg-error h-[10%] w-full"></div>
+</div>
+<span class="mt-2 font-label-xs text-label-xs text-secondary font-bold">W08</span>
+</div>
+<!-- W09 -->
+<div class="flex flex-col items-center h-full justify-end group cursor-pointer">
+<div class="w-full flex flex-col-reverse rounded-sm overflow-hidden h-[86%] group-hover:brightness-125 transition-all">
+<div class="bg-secondary h-[70%] w-full"></div>
+<div class="bg-outline h-[19%] w-full"></div>
+<div class="bg-error h-[11%] w-full"></div>
+</div>
+<span class="mt-2 font-label-xs text-label-xs text-outline group-hover:text-primary">W09</span>
+</div>
+<!-- W10 -->
+<div class="flex flex-col items-center h-full justify-end group cursor-pointer">
+<div class="w-full flex flex-col-reverse rounded-sm overflow-hidden h-[89%] group-hover:brightness-125 transition-all">
+<div class="bg-secondary h-[67%] w-full"></div>
+<div class="bg-outline h-[21%] w-full"></div>
+<div class="bg-error h-[12%] w-full"></div>
+</div>
+<span class="mt-2 font-label-xs text-label-xs text-outline group-hover:text-primary">W10</span>
+</div>
+<!-- W11 -->
+<div class="flex flex-col items-center h-full justify-end group cursor-pointer">
+<div class="w-full flex flex-col-reverse rounded-sm overflow-hidden h-[92%] group-hover:brightness-125 transition-all">
+<div class="bg-secondary h-[72%] w-full"></div>
+<div class="bg-outline h-[17%] w-full"></div>
+<div class="bg-error h-[11%] w-full"></div>
+</div>
+<span class="mt-2 font-label-xs text-label-xs text-outline group-hover:text-primary">W11</span>
+</div>
+<!-- W12 -->
+<div class="flex flex-col items-center h-full justify-end group cursor-pointer">
+<div class="w-full flex flex-col-reverse rounded-sm overflow-hidden h-[88%] group-hover:brightness-125 transition-all">
+<div class="bg-secondary h-[68%] w-full"></div>
+<div class="bg-outline h-[19%] w-full"></div>
+<div class="bg-error h-[13%] w-full"></div>
+</div>
+<span class="mt-2 font-label-xs text-label-xs text-outline group-hover:text-primary">W12</span>
+</div>
+</div>
+</div>
+<!-- Sub-Chart Realtime Ingestion Pulse -->
+<div class="flex flex-wrap items-center justify-between pt-space-sm bg-surface-container-lowest/60 rounded p-space-md gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[16px] text-tertiary">check_circle</span>
+<span class="font-body-sm text-body-sm text-on-surface">Vector Embeddings Synced</span>
+<span class="font-label-xs text-label-xs text-outline font-mono">dim: 768 / cosine</span>
+</div>
+<div class="flex items-center gap-space-md font-label-xs text-label-xs text-outline">
+<span>Max Epoch Vol: <strong class="text-on-surface font-mono">21,840</strong></span>
+<span>Zero-loss threshold: <strong class="text-tertiary font-mono">99.98%</strong></span>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN: TOP ASPECT CLUSTERS (4 cols) -->
+<div class="lg:col-span-4 flex flex-col rounded bg-surface-container-low p-space-lg shadow-sm gap-space-md">
+<!-- Cluster Header -->
+<div class="flex items-center justify-between pb-space-xs">
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-secondary">hub</span>
+<span class="font-headline-md text-headline-md text-on-surface font-semibold tracking-tight">Aspect Clusters</span>
+</div>
+<span class="font-label-xs text-label-xs text-outline uppercase tracking-wider">NER Extracted Mentions</span>
+</div>
+<button class="font-label-xs text-label-xs text-primary hover:text-primary-fixed flex items-center gap-0.5 transition-colors">
+          View all 16 <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+<!-- Ranked List of 5 Aspects -->
+<div class="flex flex-col gap-space-sm">
+<!-- 1. Checkout & Billing -->
+<div class="p-space-sm rounded bg-surface-container-lowest hover:bg-surface-container transition-all flex flex-col gap-1.5 cursor-pointer">
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<div class="flex items-center gap-2">
+<span class="font-label-xs text-label-xs text-outline">01</span>
+<span class="text-on-surface font-medium">Checkout &amp; Billing</span>
+</div>
+<span class="font-label-xs text-label-xs text-secondary font-mono">42,180 (19.6%)</span>
+</div>
+<!-- Cyan glow bar -->
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full shadow-[0_0_8px_rgba(123,208,255,0.7)]" style="width: 19.6%"></div>
+</div>
+<div class="flex items-center justify-between font-label-xs text-label-xs text-outline pt-0.5">
+<span>Sentiment: 84% Pos</span>
+<span class="text-tertiary">+3.2% vs avg</span>
+</div>
+</div>
+<!-- 2. Delivery Speed -->
+<div class="p-space-sm rounded bg-surface-container-lowest hover:bg-surface-container transition-all flex flex-col gap-1.5 cursor-pointer">
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<div class="flex items-center gap-2">
+<span class="font-label-xs text-label-xs text-outline">02</span>
+<span class="text-on-surface font-medium">Delivery Speed</span>
+</div>
+<span class="font-label-xs text-label-xs text-secondary-fixed-dim font-mono">36,940 (17.2%)</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary-fixed-dim h-full rounded-full" style="width: 17.2%"></div>
+</div>
+<div class="flex items-center justify-between font-label-xs text-label-xs text-outline pt-0.5">
+<span>Sentiment: 71% Pos</span>
+<span class="text-secondary">Normal</span>
+</div>
+</div>
+<!-- 3. App Performance -->
+<div class="p-space-sm rounded bg-surface-container-lowest hover:bg-surface-container transition-all flex flex-col gap-1.5 cursor-pointer">
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<div class="flex items-center gap-2">
+<span class="font-label-xs text-label-xs text-outline">03</span>
+<span class="text-on-surface font-medium">App Performance</span>
+</div>
+<span class="font-label-xs text-label-xs text-primary font-mono">28,410 (13.2%)</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 13.2%"></div>
+</div>
+<div class="flex items-center justify-between font-label-xs text-label-xs text-outline pt-0.5">
+<span>Sentiment: 62% Pos</span>
+<span class="text-tertiary">Optimized</span>
+</div>
+</div>
+<!-- 4. Customer Support (Flagged Alert) -->
+<div class="p-space-sm rounded bg-surface-container-lowest hover:bg-surface-container transition-all flex flex-col gap-1.5 cursor-pointer">
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<div class="flex items-center gap-2">
+<span class="font-label-xs text-label-xs text-error font-bold">04</span>
+<span class="text-on-surface font-medium flex items-center gap-1.5">
+                Customer Support
+                <span class="px-1.5 py-0.2 rounded bg-error-container text-error font-label-xs text-label-xs uppercase">SPIKE</span>
+</span>
+</div>
+<span class="font-label-xs text-label-xs text-error font-mono">21,050 (9.8%)</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden">
+<div class="bg-error h-full rounded-full shadow-[0_0_8px_rgba(255,180,171,0.5)]" style="width: 9.8%"></div>
+</div>
+<div class="flex items-center justify-between font-label-xs text-label-xs text-outline pt-0.5">
+<span class="text-error font-medium">Sentiment: 38% Neg</span>
+<span class="text-error">+14.1% drift alert</span>
+</div>
+</div>
+<!-- 5. Product Quality -->
+<div class="p-space-sm rounded bg-surface-container-lowest hover:bg-surface-container transition-all flex flex-col gap-1.5 cursor-pointer">
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<div class="flex items-center gap-2">
+<span class="font-label-xs text-label-xs text-outline">05</span>
+<span class="text-on-surface font-medium">Product Quality</span>
+</div>
+<span class="font-label-xs text-label-xs text-on-surface-variant font-mono">18,620 (8.7%)</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden">
+<div class="bg-tertiary h-full rounded-full" style="width: 8.7%"></div>
+</div>
+<div class="flex items-center justify-between font-label-xs text-label-xs text-outline pt-0.5">
+<span>Sentiment: 79% Pos</span>
+<span class="text-tertiary">Stable</span>
+</div>
+</div>
+</div>
+<!-- Footer Metadata -->
+<div class="pt-space-sm mt-space-xs bg-surface-container-lowest/80 rounded p-space-sm flex items-center justify-between font-label-xs text-label-xs text-outline">
+<span class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+          spaCy v3.7 • 16-aspect NER
+        </span>
+<span class="font-mono text-on-surface-variant">F1: 0.914</span>
+</div>
+</div>
+</div>
+<!-- RECENT EXTRACTED SAMPLES INTELLIGENCE STREAM -->
+<div class="flex flex-col rounded bg-surface-container-low p-space-lg shadow-sm gap-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[18px] text-primary">terminal</span>
+<span class="font-headline-md text-headline-md text-on-surface font-semibold tracking-tight">Recent Classified Samples</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-outline font-label-xs text-label-xs">STREAMING</span>
+</div>
+<div class="flex items-center gap-space-sm font-label-xs text-label-xs text-outline">
+<span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span> Auto-polling (2s)</span>
+<span class="text-outline-variant">|</span>
+<button class="hover:text-on-surface transition-colors">Clear filter</button>
+</div>
+</div>
+<!-- Mini Table Logs -->
+<div class="overflow-x-auto">
+<table class="w-full text-left font-body-sm text-body-sm">
+<thead>
+<tr class="text-outline font-label-xs text-label-xs uppercase tracking-wider bg-surface-container-lowest/70">
+<th class="py-2.5 px-space-md">Timestamp</th>
+<th class="py-2.5 px-space-md">Sample Text (Sanitized)</th>
+<th class="py-2.5 px-space-md">Extracted Aspect</th>
+<th class="py-2.5 px-space-md">Sentiment</th>
+<th class="py-2.5 px-space-md text-right">Confidence</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-low">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-high/40 transition-colors group">
+<td class="py-2.5 px-space-md font-mono text-outline whitespace-nowrap">14:22:04.12</td>
+<td class="py-2.5 px-space-md text-on-surface font-mono max-w-md truncate">
+              "Card was charged double during subscription renewal and refunds take over 5 business days..."
+            </td>
+<td class="py-2.5 px-space-md whitespace-nowrap">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-secondary font-label-xs text-label-xs font-medium">Checkout &amp; Billing</span>
+</td>
+<td class="py-2.5 px-space-md whitespace-nowrap">
+<span class="px-2 py-0.5 rounded bg-error-container/40 text-error font-label-xs text-label-xs uppercase tracking-wider font-semibold">NEGATIVE</span>
+</td>
+<td class="py-2.5 px-space-md text-right font-mono text-on-surface font-medium whitespace-nowrap">0.988</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-high/40 transition-colors group">
+<td class="py-2.5 px-space-md font-mono text-outline whitespace-nowrap">14:21:58.89</td>
+<td class="py-2.5 px-space-md text-on-surface font-mono max-w-md truncate">
+              "Arrived 24 hours earlier than estimated in pristine condition. Unboxing experience is world class."
+            </td>
+<td class="py-2.5 px-space-md whitespace-nowrap">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-secondary font-label-xs text-label-xs font-medium">Delivery Speed</span>
+</td>
+<td class="py-2.5 px-space-md whitespace-nowrap">
+<span class="px-2 py-0.5 rounded bg-tertiary-container/30 text-tertiary font-label-xs text-label-xs uppercase tracking-wider font-semibold">POSITIVE</span>
+</td>
+<td class="py-2.5 px-space-md text-right font-mono text-on-surface font-medium whitespace-nowrap">0.994</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-high/40 transition-colors group">
+<td class="py-2.5 px-space-md font-mono text-outline whitespace-nowrap">14:21:49.02</td>
+<td class="py-2.5 px-space-md text-on-surface font-mono max-w-md truncate">
+              "Interface renders fluid 120fps on iOS 18 with zero battery drain. Noticeably faster cold boot."
+            </td>
+<td class="py-2.5 px-space-md whitespace-nowrap">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-primary font-label-xs text-label-xs font-medium">App Performance</span>
+</td>
+<td class="py-2.5 px-space-md whitespace-nowrap">
+<span class="px-2 py-0.5 rounded bg-tertiary-container/30 text-tertiary font-label-xs text-label-xs uppercase tracking-wider font-semibold">POSITIVE</span>
+</td>
+<td class="py-2.5 px-space-md text-right font-mono text-on-surface font-medium whitespace-nowrap">0.979</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div></main></div></body></html>

@@ -218,6 +218,15 @@ Rules: never rewrite history; append new decisions; only measured facts.
 
 ---
 
+## D27 - 2026-11-28 - Stitch screens replace the hand-written SPA layouts
+
+- **Choice:** use the owner's Stitch-generated dark-terminal screens as the visual source of truth. `scripts/prepare_stitch.py` copies them into `frontend/public/stitch/`, vendors the Tailwind Play CDN locally, and adds `bridge.js` for navigation plus live `/api` calls. Two missing screens (Aspects, Models) were authored in the same shell.
+- **Wiring:** Overview, Ask, Drift, Demo and the two new screens read/write real endpoints; health/model data is shown in the shared header. Decorative chart bars with no backend series remain clearly design-only.
+- **Measured:** all 8 screens returned HTTP 200 from Vite :5173; the `/api` proxy returned health, aspects, model comparison and drift data; jsdom checks confirmed live bindings with mocked and real API responses; `node --check` passed.
+- **Status:** decided; nginx image build still pending the Docker disk move (D6).
+
+---
+
 ## Open items (tracked, not decisions yet)
 
 | Item | Needed by | Status |

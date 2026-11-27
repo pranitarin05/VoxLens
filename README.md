@@ -80,6 +80,23 @@ Phase 7 also needs the spaCy model (not on PyPI as a normal dep):
 python -m pip install "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl"
 ```
 
+## Local live UI (Stitch screens)
+
+The owner-supplied Stitch screens are served from `frontend/public/stitch/` and
+wired to the API by `bridge.js`. Start the API (`make api-run`) and then
+`make stitch-serve`:
+
+- Index: `http://127.0.0.1:5173/stitch/index.html`
+- 01 Overview: `http://127.0.0.1:5173/stitch/overview.html`
+- 02 Aspects: `http://127.0.0.1:5173/stitch/aspects.html`
+- 03 Ask: `http://127.0.0.1:5173/stitch/ask.html`
+- 04 Models: `http://127.0.0.1:5173/stitch/models.html`
+- 05 Drift: `http://127.0.0.1:5173/stitch/drift.html`
+- 06 Live demo: `http://127.0.0.1:5173/stitch/demo.html`
+
+Run `make stitch-prepare` to regenerate the screens from `ui frontend file/`.
+See `docs/decisions/phase11_stitch_ui.md`.
+
 ## Acceptance checklist
 
 - [x] Phases 0-11 code, tests and documented decisions (`decision.md`, `docs/decisions/`).

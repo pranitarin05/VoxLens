@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VoxLens — Voice of Customer Intelligence Platform</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        background-color: #080c14;
+        color: #e2e8f0;
+      }
+      body {
+        overscroll-behavior: none;
+      }
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+    .glow-radial {
+      background: radial-gradient(circle at 50% -20%, rgba(120, 119, 255, 0.15), rgba(0, 0, 0, 0) 70%);
+    }
+    .glow-indigo {
+      box-shadow: 0 0 40px -10px rgba(129, 140, 248, 0.35);
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-card-interactive {
+      background: rgba(17, 24, 39, 0.5);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .glass-card-interactive:hover {
+      border-color: rgba(192, 193, 255, 0.25);
+      transform: translateY(-2px);
+      background: rgba(24, 33, 56, 0.55);
+    }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-dark": "#080c14",
+            "surface-card": "#0e1526",
+            "surface-card-hover": "#141e34",
+            "primary": "#c0c1ff",
+            "primary-glow": "#8083ff",
+            "secondary": "#7bd0ff",
+            "tertiary": "#4edea3",
+            "error-subtle": "#ff7582",
+            "outline-subtle": "rgba(255, 255, 255, 0.08)"
+          },
+          fontFamily: {
+            sans: ["Inter", "system-ui", "sans-serif"],
+            mono: ["JetBrains Mono", "monospace"]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#080c14] font-sans text-slate-200 antialiased selection:bg-indigo-500/30 selection:text-indigo-200 relative min-h-screen flex flex-col">
+<!-- TOP GRADIENT AMBIENCE -->
+<div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+<div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[1000px] h-[550px] bg-gradient-to-b from-indigo-500/12 via-sky-500/6 to-transparent rounded-full blur-[130px]"></div>
+<div class="absolute top-[40rem] -left-48 w-[600px] h-[450px] bg-emerald-500/5 rounded-full blur-[140px]"></div>
+<div class="absolute top-[70rem] right-[-10rem] w-[700px] h-[500px] bg-indigo-500/6 rounded-full blur-[150px]"></div>
+</div>
+<!-- NAVIGATION HEADER -->
+<header class="sticky top-0 z-50 w-full border-b border-white/[0.06] bg-[#080c14]/80 backdrop-blur-xl">
+<div class="max-w-7xl mx-auto h-16 px-6 flex items-center justify-between">
+<!-- Logo & Engine Pill -->
+<div class="flex items-center gap-6">
+<a class="flex items-center gap-3 group" href="#">
+<div class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-indigo-700 flex items-center justify-center text-white shadow-[0_0_16px_rgba(99,102,241,0.4)] group-hover:scale-105 transition-transform duration-200">
+<span class="material-symbols-outlined text-[19px]">neurology</span>
+</div>
+<span class="text-base font-semibold tracking-tight text-white group-hover:text-primary transition-colors">VoxLens</span>
+</a>
+<div class="hidden sm:flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.07] text-xs font-mono text-slate-400">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]"></span>
+<span>v2.4-prod</span>
+<span class="text-slate-600">•</span>
+<span class="text-slate-400">DistilBERT + HNSW</span>
+</div>
+</div>
+<!-- Center Links -->
+<nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+<a class="hover:text-white transition-colors" href="#architecture">Architecture</a>
+<a class="hover:text-white transition-colors" href="#capabilities">Capabilities</a>
+<a class="hover:text-white transition-colors" href="#metrics">Benchmarks</a>
+<a class="hover:text-white transition-colors" href="#quickstart">Docs</a>
+</nav>
+<!-- Right CTAs -->
+<div class="flex items-center gap-3">
+<a class="hidden sm:inline-flex px-3.5 py-1.5 rounded-lg text-xs font-mono text-slate-300 hover:text-white hover:bg-white/[0.06] transition-colors border border-transparent hover:border-white/[0.08]" href="#quickstart">
+          make smoke
+        </a>
+<a class="inline-flex items-center gap-2 px-4 py-1.5 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-400/30 text-indigo-200 hover:text-white text-xs font-medium tracking-wide transition-all shadow-[0_0_15px_-3px_rgba(99,102,241,0.25)]" href="#interactive-preview">
+<span>Launch Sandbox</span>
+<span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</header>
+<!-- MAIN CONTENT CONTAINER -->
+<main class="relative z-10 flex-1 flex flex-col">
+<!-- 1. HERO SECTION -->
+<section class="relative pt-16 md:pt-24 pb-20 px-6 max-w-7xl mx-auto w-full flex flex-col items-center text-center">
+<!-- Minimalist Pill Badge -->
+<div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-indigo-950/40 border border-indigo-500/20 text-xs text-indigo-200/90 shadow-[0_0_20px_rgba(99,102,241,0.1)] mb-8 transition-transform hover:scale-[1.02] cursor-default">
+<span class="flex h-2 w-2 relative">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+</span>
+<span class="font-medium tracking-wide">VoxLens 2.4</span>
+<span class="text-indigo-400/40">/</span>
+<span class="text-slate-400">Voice of Customer Intelligence for AI &amp; Product Teams</span>
+</div>
+<!-- Primary Headline -->
+<h1 class="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-white max-w-4xl leading-[1.15] mb-6">
+        Turn raw customer feedback into
+        <span class="bg-gradient-to-r from-indigo-200 via-sky-200 to-indigo-300 bg-clip-text text-transparent block mt-1">actionable engineering signals</span>
+</h1>
+<!-- Refined Subtext -->
+<p class="text-base sm:text-lg text-slate-400 max-w-2xl font-normal leading-relaxed mb-10">
+        Transform massive, unstructured review feeds into deterministic aspect sentiment, verifiable citation graphs, and real-time drift telemetry — powered by reproducible NLP and zero-hallucination RAG.
+      </p>
+<!-- Action Buttons -->
+<div class="flex flex-wrap items-center justify-center gap-4 mb-16">
+<a class="px-6 py-3 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-sm transition-all duration-200 flex items-center gap-2.5 shadow-[0_0_28px_rgba(99,102,241,0.4)] group" href="#interactive-preview">
+<span class="material-symbols-outlined text-[18px]">play_circle</span>
+<span>Explore Interactive Demo</span>
+<span class="text-indigo-300 font-mono text-xs opacity-75 group-hover:translate-x-0.5 transition-transform">⌘K</span>
+</a>
+<a class="px-5 py-3 rounded-lg bg-white/[0.05] hover:bg-white/[0.09] text-slate-300 hover:text-white border border-white/[0.08] font-medium text-sm transition-all flex items-center gap-2" href="#quickstart">
+<span class="material-symbols-outlined text-[18px] text-slate-400">menu_book</span>
+<span>View Documentation</span>
+</a>
+</div>
+<!-- HERO VISUAL: Pristine High-Fidelity UI Mockup Card -->
+<div class="w-full max-w-5xl relative" id="interactive-preview">
+<!-- Glow Backdrop -->
+<div class="absolute -inset-1.5 bg-gradient-to-r from-indigo-500/20 via-sky-500/20 to-emerald-500/15 rounded-2xl blur-xl opacity-75"></div>
+<!-- Mockup Outer Container -->
+<div class="relative glass-card rounded-xl overflow-hidden shadow-2xl">
+<!-- Mockup Title Bar -->
+<div class="px-5 py-3.5 border-b border-white/[0.07] bg-white/[0.02] flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+<span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
+<span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+</div>
+<span class="text-xs font-mono text-slate-400 ml-2">query_router // hybrid_synthesis.py</span>
+</div>
+<div class="flex items-center gap-3 text-xs font-mono">
+<span class="inline-flex items-center gap-1.5 text-emerald-400">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                Cosine Sim: 0.942
+              </span>
+<span class="hidden sm:inline text-slate-500">|</span>
+<span class="hidden sm:inline text-slate-400">DistilBERT: 14.2ms</span>
+</div>
+</div>
+<!-- Mockup Query Input Banner -->
+<div class="px-6 py-4 border-b border-white/[0.05] bg-indigo-950/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-left">
+<div class="flex items-center gap-3">
+<span class="text-xs font-mono uppercase tracking-wider text-indigo-300 font-semibold px-2 py-0.5 rounded bg-indigo-500/20 border border-indigo-500/30">Natural Query</span>
+<span class="text-sm font-medium text-white">"What do verified owners report about battery life after 6 months of daily use?"</span>
+</div>
+<div class="flex items-center gap-2 self-start sm:self-auto text-xs font-mono text-emerald-300 bg-emerald-950/40 border border-emerald-500/20 px-2.5 py-1 rounded">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+<span>100% Parameterized SQL + HNSW</span>
+</div>
+</div>
+<!-- Mockup Content Grid -->
+<div class="p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 text-left">
+<!-- Left: Extracted Review Spans -->
+<div class="lg:col-span-5 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<span class="text-xs font-mono uppercase tracking-wider text-slate-400">Analyzed Customer Span</span>
+<span class="text-xs font-mono text-slate-500">ASIN: Anker 737 • Rev #882910</span>
+</div>
+<!-- Review Card with highlighted spans -->
+<div class="p-4 rounded-lg bg-black/30 border border-white/[0.06] flex flex-col gap-3">
+<p class="text-sm leading-relaxed text-slate-300">
+                  "The build quality is exceptional, but 
+                  <mark class="bg-rose-500/20 text-rose-300 px-1.5 py-0.5 rounded border border-rose-500/30 font-medium">the battery endurance drops noticeably after 6 months</mark>
+                  of fast-charging. On the other hand,
+                  <mark class="bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded border border-emerald-500/30 font-medium">customer support sent a free replacement cable within 48 hours</mark>."
+                </p>
+<div class="flex flex-wrap items-center gap-2 pt-1 font-mono text-xs">
+<span class="px-2 py-0.5 rounded bg-rose-950/50 text-rose-300 border border-rose-800/40">Battery: -0.68</span>
+<span class="px-2 py-0.5 rounded bg-emerald-950/50 text-emerald-300 border border-emerald-800/40">Support: +0.94</span>
+<span class="px-2 py-0.5 rounded bg-slate-800/60 text-slate-300 border border-white/5">Build: +0.82</span>
+</div>
+</div>
+<!-- Metric mini bars -->
+<div class="p-4 rounded-lg bg-black/20 border border-white/[0.04] flex flex-col gap-2.5">
+<div class="flex items-center justify-between text-xs">
+<span class="text-slate-400">Aspect Polarity Ratio (n=1,420 mentions)</span>
+<span class="font-mono text-rose-400">68.2% Negative</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden flex">
+<div class="bg-emerald-400 h-full" style="width: 31.8%"></div>
+<div class="bg-rose-400 h-full" style="width: 68.2%"></div>
+</div>
+<div class="flex justify-between font-mono text-[11px] text-slate-500">
+<span>31.8% Satisfied</span>
+<span>Root: Fast-charging cycle stress</span>
+</div>
+</div>
+</div>
+<!-- Right: Grounded Synthesis & Citations -->
+<div class="lg:col-span-7 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<span class="text-xs font-mono uppercase tracking-wider text-slate-400">Grounded Synthesis</span>
+<span class="inline-flex items-center gap-1.5 text-xs font-mono text-emerald-400 bg-emerald-950/30 px-2 py-0.5 rounded border border-emerald-500/20">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                  Grounded Confidence: 98.4%
+                </span>
+</div>
+<!-- Synthesis Text -->
+<div class="p-5 rounded-lg bg-indigo-950/20 border border-indigo-500/20 flex flex-col gap-3">
+<p class="text-sm text-slate-200 leading-relaxed font-normal">
+                  Aggregating 1,420 customer reports beyond the six-month mark shows that <strong class="text-rose-300 font-medium">68.2% of reviewers observe a 15–20% decrease in capacity</strong>, almost exclusively correlated with continuous 65W+ fast chargers. In contrast, units powered via standard 30W cycles report steady endurance. There is <span class="text-white font-medium">zero recorded evidence</span> of battery swelling or thermal safety hazards.
+                </p>
+<!-- Citations Row -->
+<div class="pt-2 border-t border-white/[0.06] flex flex-col gap-2">
+<span class="text-[11px] font-mono uppercase tracking-wider text-slate-400">Verified Citation Spans</span>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+<div class="p-2.5 rounded bg-black/40 border border-white/[0.05] text-xs">
+<div class="flex items-center justify-between font-mono text-slate-400 mb-1 text-[11px]">
+<span class="text-indigo-300">#doc_882910</span>
+<span>sim 0.94</span>
+</div>
+<p class="text-slate-300 line-clamp-1">"...battery health dropped to 81% after 180 rapid cycles..."</p>
+</div>
+<div class="p-2.5 rounded bg-black/40 border border-white/[0.05] text-xs">
+<div class="flex items-center justify-between font-mono text-slate-400 mb-1 text-[11px]">
+<span class="text-indigo-300">#doc_771409</span>
+<span>sim 0.91</span>
+</div>
+<p class="text-slate-300 line-clamp-1">"...takes 40 minutes longer to hit full charge after update..."</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Execution Telemetry Badge -->
+<div class="flex items-center justify-between px-3.5 py-2 rounded-lg bg-black/30 border border-white/[0.04] text-xs font-mono text-slate-400">
+<div class="flex items-center gap-2">
+<span class="text-indigo-400">PostgreSQL/pgvector</span>
+<span class="text-slate-600">→</span>
+<span>8 HNSW neighbors retrieved</span>
+</div>
+<span class="text-emerald-400">Total pipeline: 21.8ms</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. HIGH-LEVEL METRICS STRIP -->
+<section class="border-y border-white/[0.06] bg-slate-950/40 relative z-10" id="metrics">
+<div class="max-w-7xl mx-auto px-6 py-12">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-6 divide-y md:divide-y-0 md:divide-x divide-white/[0.06]">
+<div class="flex flex-col items-center md:items-start pt-4 md:pt-0 md:px-6 first:px-0">
+<span class="text-3xl sm:text-4xl font-semibold tracking-tight text-white font-mono">200k+</span>
+<span class="text-xs font-medium uppercase tracking-wider text-slate-400 mt-2">Indexed Embeddings</span>
+<span class="text-xs text-slate-500 mt-0.5">MiniLM / pgvector HNSW</span>
+</div>
+<div class="flex flex-col items-center md:items-start pt-4 md:pt-0 md:px-6">
+<span class="text-3xl sm:text-4xl font-semibold tracking-tight text-indigo-300 font-mono">14.2ms</span>
+<span class="text-xs font-medium uppercase tracking-wider text-slate-400 mt-2">p95 Serving Latency</span>
+<span class="text-xs text-slate-500 mt-0.5">Quantized DistilBERT ONNX</span>
+</div>
+<div class="flex flex-col items-center md:items-start pt-4 md:pt-0 md:px-6">
+<span class="text-3xl sm:text-4xl font-semibold tracking-tight text-emerald-400 font-mono">93.8%</span>
+<span class="text-xs font-medium uppercase tracking-wider text-slate-400 mt-2">Aspect Accuracy</span>
+<span class="text-xs text-slate-500 mt-0.5">16-class spaCy span F1</span>
+</div>
+<div class="flex flex-col items-center md:items-start pt-4 md:pt-0 md:px-6">
+<span class="text-3xl sm:text-4xl font-semibold tracking-tight text-emerald-400 font-mono">0.00%</span>
+<span class="text-xs font-medium uppercase tracking-wider text-slate-400 mt-2">Unmonitored Drift</span>
+<span class="text-xs text-slate-500 mt-0.5">Automated Evidently tests</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. KEY VALUE PILLARS (Clean, spacious 3-card grid) -->
+<section class="py-24 px-6 max-w-7xl mx-auto w-full" id="capabilities">
+<div class="flex flex-col items-center text-center mb-16">
+<span class="text-xs font-mono uppercase tracking-widest text-indigo-400 font-semibold mb-3">Core Pillars</span>
+<h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-white mb-4">
+          Architected for precision, speed, and trust
+        </h2>
+<p class="text-slate-400 max-w-2xl text-base leading-relaxed">
+          Traditional sentiment tools give vague star ratings. VoxLens isolates individual product facets, eliminates hallucinated citations, and audits distributions continuously.
+        </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Pillar 1: ABSA -->
+<div class="glass-card-interactive p-8 rounded-xl flex flex-col justify-between group">
+<div>
+<div class="w-12 h-12 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-300 mb-6 group-hover:scale-105 group-hover:bg-indigo-500/20 transition-all duration-200">
+<span class="material-symbols-outlined text-[24px]">category</span>
+</div>
+<h3 class="text-xl font-semibold text-white mb-3 tracking-tight">Aspect-Based Extraction</h3>
+<p class="text-slate-400 text-sm leading-relaxed mb-6 font-normal">
+              16 custom spaCy taxonomies isolate fine-grained product facets—from ergonomics and thermal dissipation to firmware and packaging—within complex, compound reviews.
+            </p>
+</div>
+<div class="pt-4 border-t border-white/[0.06] flex items-center justify-between text-xs font-mono text-slate-400">
+<span class="text-emerald-400 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px]">check_circle</span>
+              Sentence-level precision
+            </span>
+<span class="text-slate-500">spaCy v3.7</span>
+</div>
+</div>
+<!-- Pillar 2: Grounded RAG + SQL -->
+<div class="glass-card-interactive p-8 rounded-xl flex flex-col justify-between group">
+<div>
+<div class="w-12 h-12 rounded-lg bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-300 mb-6 group-hover:scale-105 group-hover:bg-sky-500/20 transition-all duration-200">
+<span class="material-symbols-outlined text-[24px]">shield</span>
+</div>
+<h3 class="text-xl font-semibold text-white mb-3 tracking-tight">Grounded RAG + SQL Router</h3>
+<p class="text-slate-400 text-sm leading-relaxed mb-6 font-normal">
+              Dual-engine retrieval routes aggregation queries directly to parameterized SQL, while semantic discovery matches HNSW vector indices. Zero-hallucination guarantee with strict abstention.
+            </p>
+</div>
+<div class="pt-4 border-t border-white/[0.06] flex items-center justify-between text-xs font-mono text-slate-400">
+<span class="text-sky-300 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px]">verified_user</span>
+              Parameterized safety
+            </span>
+<span class="text-slate-500">HNSW Top-8</span>
+</div>
+</div>
+<!-- Pillar 3: Drift Telemetry -->
+<div class="glass-card-interactive p-8 rounded-xl flex flex-col justify-between group">
+<div>
+<div class="w-12 h-12 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-300 mb-6 group-hover:scale-105 group-hover:bg-emerald-500/20 transition-all duration-200">
+<span class="material-symbols-outlined text-[24px]">radar</span>
+</div>
+<h3 class="text-xl font-semibold text-white mb-3 tracking-tight">Continuous Drift Telemetry</h3>
+<p class="text-slate-400 text-sm leading-relaxed mb-6 font-normal">
+              Airflow DAGs trigger scheduled Evidently AI tests on incoming review distributions (Wasserstein distance, KS test), alerting engineers before model degradation impacts product decisions.
+            </p>
+</div>
+<div class="pt-4 border-t border-white/[0.06] flex items-center justify-between text-xs font-mono text-slate-400">
+<span class="text-emerald-400 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px]">notifications_active</span>
+              Real-time shift alerts
+            </span>
+<span class="text-slate-500">voc_daily DAG</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. END-TO-END DATA TOPOLOGY (Modern, clean visual diagram) -->
+<section class="py-20 px-6 max-w-7xl mx-auto w-full border-t border-white/[0.06]" id="architecture">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+<div>
+<span class="text-xs font-mono uppercase tracking-widest text-indigo-400 font-semibold block mb-2">Deterministic Pipeline</span>
+<h2 class="text-2xl sm:text-3xl font-semibold text-white tracking-tight">End-to-End Execution Topology</h2>
+</div>
+<div class="flex items-center gap-3 text-xs font-mono">
+<span class="px-3 py-1.5 rounded-lg bg-white/[0.03] border border-white/[0.08] text-slate-300 flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            Test Suite: 17.47s Passed
+          </span>
+<span class="px-3 py-1.5 rounded-lg bg-white/[0.03] border border-white/[0.08] text-slate-300 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-indigo-400">database</span>
+            PostgreSQL 16
+          </span>
+</div>
+</div>
+<!-- Topology Flowcard -->
+<div class="glass-card rounded-2xl p-8 md:p-10">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 relative">
+<!-- Node 1 -->
+<div class="flex flex-col gap-3 p-5 rounded-xl bg-white/[0.02] border border-white/[0.06]">
+<div class="flex items-center justify-between">
+<span class="text-[11px] font-mono text-indigo-400 font-medium">PHASE 01</span>
+<span class="material-symbols-outlined text-[18px] text-slate-400">cloud_download</span>
+</div>
+<h4 class="text-base font-medium text-white">Stream Ingestion</h4>
+<p class="text-xs text-slate-400 leading-relaxed">
+              Consumes uncompressed raw JSONL review feeds, validating schema integrity and deduplicating customer IDs.
+            </p>
+<div class="mt-2 font-mono text-[11px] text-slate-500">214,890 records</div>
+</div>
+<!-- Node 2 -->
+<div class="flex flex-col gap-3 p-5 rounded-xl bg-white/[0.02] border border-white/[0.06]">
+<div class="flex items-center justify-between">
+<span class="text-[11px] font-mono text-indigo-400 font-medium">PHASE 02</span>
+<span class="material-symbols-outlined text-[18px] text-slate-400">cleaning_services</span>
+</div>
+<h4 class="text-base font-medium text-white">Scrubbing &amp; Parquet</h4>
+<p class="text-xs text-slate-400 leading-relaxed">
+              Removes boilerplate HTML, emojis, and noise. Generates partitioned Snappy parquet splits for high-throughput replay.
+            </p>
+<div class="mt-2 font-mono text-[11px] text-indigo-300">Cleaned &amp; Split</div>
+</div>
+<!-- Node 3 -->
+<div class="flex flex-col gap-3 p-5 rounded-xl bg-white/[0.02] border border-white/[0.06]">
+<div class="flex items-center justify-between">
+<span class="text-[11px] font-mono text-indigo-400 font-medium">PHASE 03</span>
+<span class="material-symbols-outlined text-[18px] text-slate-400">psychology</span>
+</div>
+<h4 class="text-base font-medium text-white">DistilBERT Inference</h4>
+<p class="text-xs text-slate-400 leading-relaxed">
+              INT8 quantized transformer performs multi-label aspect sentiment scoring in sub-15ms passes on standard CPU nodes.
+            </p>
+<div class="mt-2 font-mono text-[11px] text-emerald-400">14.2ms p95 Latency</div>
+</div>
+<!-- Node 4 -->
+<div class="flex flex-col gap-3 p-5 rounded-xl bg-white/[0.02] border border-white/[0.06]">
+<div class="flex items-center justify-between">
+<span class="text-[11px] font-mono text-indigo-400 font-medium">PHASE 04</span>
+<span class="material-symbols-outlined text-[18px] text-slate-400">insights</span>
+</div>
+<h4 class="text-base font-medium text-white">pgvector &amp; Telemetry</h4>
+<p class="text-xs text-slate-400 leading-relaxed">
+              Embeddings indexed in HNSW clusters. Airflow executes daily Evidently tests with Wasserstein alerts directly to webhooks.
+            </p>
+<div class="mt-2 font-mono text-[11px] text-sky-300">voc_daily DAG</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. REPRODUCIBILITY & QUICKSTART -->
+<section class="py-20 px-6 max-w-7xl mx-auto w-full" id="quickstart">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+<!-- Left: Quick info -->
+<div class="lg:col-span-5 flex flex-col gap-4">
+<span class="text-xs font-mono uppercase tracking-widest text-indigo-400 font-semibold">Self-Host or Cloud</span>
+<h2 class="text-3xl font-semibold text-white tracking-tight leading-snug">
+            One command to run the complete pipeline
+          </h2>
+<p class="text-slate-400 text-sm leading-relaxed">
+            Run complete end-to-end smoke tests, compile quantized ONNX models, and launch the FastAPI vector serving layer right on your local machine with Docker Compose.
+          </p>
+<div class="flex items-center gap-4 pt-2 text-xs font-mono text-slate-400">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-indigo-400">check</span>
+              Python 3.11+
+            </span>
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-indigo-400">check</span>
+              PostgreSQL 16
+            </span>
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-indigo-400">check</span>
+              MIT Licensed
+            </span>
+</div>
+</div>
+<!-- Right: Modern Code Card -->
+<div class="lg:col-span-7 glass-card rounded-xl overflow-hidden border border-white/[0.08]">
+<div class="px-5 py-3 border-b border-white/[0.06] bg-black/40 flex items-center justify-between">
+<div class="flex items-center gap-2 text-xs font-mono text-slate-400">
+<span class="material-symbols-outlined text-[15px] text-indigo-400">terminal</span>
+<span>Makefile — quickstart workflow</span>
+</div>
+<button class="text-xs font-mono text-slate-400 hover:text-white transition-colors flex items-center gap-1" onclick="navigator.clipboard.writeText('make smoke &amp;&amp; make api-run')">
+<span class="material-symbols-outlined text-[14px]">content_copy</span>
+<span>Copy</span>
+</button>
+</div>
+<div class="p-6 font-mono text-xs text-slate-300 leading-relaxed bg-black/30 flex flex-col gap-3">
+<div class="text-slate-500"># 1. Ingest raw Amazon reviews and generate parquet splits</div>
+<div class="text-sky-300">$ make ingest DATASET=amazon_electronics</div>
+<div class="text-slate-500 pt-1"># 2. Run quantized transformer sentiment API &amp; vector store</div>
+<div class="text-indigo-300">$ make api-run WORKERS=4 PORT=8000</div>
+<div class="text-slate-500 pt-1"># 3. Execute 17-second smoke test suite with drift analysis</div>
+<div class="text-emerald-300">$ make smoke &amp;&amp; make drift-check</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. BOTTOM CALL TO ACTION -->
+<section class="py-20 px-6 max-w-7xl mx-auto w-full text-center">
+<div class="glass-card rounded-2xl p-10 md:p-16 relative overflow-hidden flex flex-col items-center">
+<!-- Subtle CTA internal glow -->
+<div class="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-48 bg-indigo-500/15 rounded-full blur-3xl pointer-events-none"></div>
+<h3 class="text-2xl sm:text-3xl font-semibold text-white tracking-tight mb-4 relative z-10">
+          Ready to experience deterministic customer intelligence?
+        </h3>
+<p class="text-slate-400 max-w-xl text-sm leading-relaxed mb-8 relative z-10">
+          Explore the live workspace, run hybrid RAG queries over 200,000+ reviews, or inspect the statistical drift monitoring dashboard.
+        </p>
+<div class="flex flex-wrap items-center justify-center gap-4 relative z-10">
+<a class="px-6 py-3 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-sm transition-all shadow-[0_0_24px_rgba(99,102,241,0.35)] flex items-center gap-2" href="#interactive-preview">
+<span>Launch Live Sandbox</span>
+<span class="material-symbols-outlined text-[17px]">arrow_forward</span>
+</a>
+<a class="px-5 py-3 rounded-lg bg-white/[0.05] hover:bg-white/[0.09] text-slate-300 hover:text-white border border-white/[0.08] font-medium text-sm transition-all" href="#quickstart">
+            Clone Repository
+          </a>
+</div>
+</div>
+</section>
+</main>
+<!-- REFINED MINIMAL FOOTER -->
+<footer class="border-t border-white/[0.06] bg-[#060910] text-slate-400 text-xs py-10 px-6">
+<div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+<!-- Brand & Copyright -->
+<div class="flex items-center gap-3">
+<div class="w-6 h-6 rounded bg-indigo-600/40 flex items-center justify-center text-white text-xs font-semibold">
+          V
+        </div>
+<span class="font-medium text-slate-300">VoxLens</span>
+<span class="text-slate-600">•</span>
+<span class="text-slate-500">Voice of Customer Intelligence &amp; Telemetry</span>
+</div>
+<!-- Links -->
+<div class="flex items-center gap-6 font-mono text-[11px] text-slate-400">
+<a class="hover:text-slate-200 transition-colors" href="#capabilities">Aspects</a>
+<a class="hover:text-slate-200 transition-colors" href="#interactive-preview">Ask Engine</a>
+<a class="hover:text-slate-200 transition-colors" href="#metrics">Benchmarks</a>
+<a class="hover:text-slate-200 transition-colors" href="#architecture">Architecture</a>
+<span class="text-slate-600">|</span>
+<span class="text-slate-500">MIT LICENSE</span>
+</div>
+</div>
+</footer>
+</body></html>

@@ -240,3 +240,13 @@ dashboard-up:
 ## Phase 12: read-only 1000-row end-to-end check (<5 min, results/smoke.json)
 smoke:
 	$(VENV_PY) scripts/smoke.py --n 1000
+
+.PHONY: stitch-prepare stitch-serve
+
+## Phase 11: regenerate the Stitch-based live screens from the supplied design files
+stitch-prepare:
+	$(VENV_PY) scripts/prepare_stitch.py
+
+## Phase 11: serve the live screens (API must be running on :8000)
+stitch-serve:
+	cd frontend && npm run dev -- --host 127.0.0.1 --port 5173

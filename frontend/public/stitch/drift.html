@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="/stitch/tailwind.js"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"on-secondary-container":"#00374d","surface-container-low":"#181b25","on-primary-fixed":"#07006c","secondary-container":"#00a6e0","inverse-surface":"#dfe2ef","on-background":"#dfe2ef","tertiary-fixed-dim":"#4edea3","primary":"#c0c1ff","secondary":"#7bd0ff","surface-variant":"#31353f","tertiary-container":"#00885d","inverse-primary":"#494bd6","primary-fixed-dim":"#c0c1ff","on-primary-fixed-variant":"#2f2ebe","on-secondary-fixed-variant":"#004c69","on-error-container":"#ffdad6","on-primary-container":"#0d0096","secondary-fixed":"#c4e7ff","surface-container-highest":"#31353f","on-tertiary-container":"#000703","surface-container":"#1c1f29","surface-container-high":"#262a34","tertiary-fixed":"#6ffbbe","surface":"#0f131c","on-tertiary-fixed":"#002113","error-container":"#93000a","on-error":"#690005","inverse-on-surface":"#2c303a","on-secondary":"#00354a","outline":"#908fa0","surface-container-lowest":"#0a0e17","primary-fixed":"#e1e0ff","primary-container":"#8083ff","background":"#0f131c","on-primary":"#1000a9","on-tertiary-fixed-variant":"#005236","secondary-fixed-dim":"#7bd0ff","error":"#ffb4ab","on-surface":"#dfe2ef","surface-dim":"#0f131c","on-surface-variant":"#c7c4d7","on-tertiary":"#003824","outline-variant":"#464554","surface-tint":"#c0c1ff","surface-bright":"#353943","tertiary":"#4edea3","on-secondary-fixed":"#001e2c"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"gutter":"1rem","space-sm":"0.5rem","space-lg":"1.25rem","margin-mobile":"1rem","gutter-compact":"0.5rem","margin":"1.5rem","space-md":"0.75rem","space-xs":"0.25rem","space-xl":"2rem"},"fontFamily":{"body-lg":["JetBrains Mono"],"label-md":["JetBrains Mono"],"body-md":["JetBrains Mono"],"label-sm":["JetBrains Mono"],"headline-lg":["Inter"],"body-sm":["JetBrains Mono"],"headline-xl":["Inter"],"headline-md":["Inter"],"label-xs":["JetBrains Mono"],"headline-lg-mobile":["Inter"]},"fontSize":{"body-lg":["0.9375rem",{"lineHeight":"1.5rem","fontWeight":"400"}],"label-md":["0.8125rem",{"lineHeight":"1.25rem","letterSpacing":"0.01em","fontWeight":"500"}],"body-md":["0.8125rem",{"lineHeight":"1.25rem","fontWeight":"400"}],"label-sm":["0.6875rem",{"lineHeight":"1rem","letterSpacing":"0.02em","fontWeight":"500"}],"headline-lg":["1.75rem",{"lineHeight":"2.25rem","letterSpacing":"-0.02em","fontWeight":"600"}],"body-sm":["0.75rem",{"lineHeight":"1.125rem","fontWeight":"400"}],"headline-xl":["2.25rem",{"lineHeight":"2.75rem","letterSpacing":"-0.025em","fontWeight":"600"}],"headline-md":["1.25rem",{"lineHeight":"1.75rem","letterSpacing":"-0.015em","fontWeight":"500"}],"label-xs":["0.625rem",{"lineHeight":"0.875rem","letterSpacing":"0.04em","fontWeight":"500"}],"headline-lg-mobile":["1.375rem",{"lineHeight":"1.75rem","letterSpacing":"-0.015em","fontWeight":"600"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container"><aside class="fixed left-0 top-0 h-full w-60 bg-surface-container-lowest z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.4)]"><div class="flex flex-col"><div class="h-14 px-margin flex items-center justify-between bg-surface-container-low/50"><div class="flex items-center gap-space-sm"><div class="relative flex items-center justify-center w-7 h-7 rounded bg-surface-container-high text-secondary"><span class="material-symbols-outlined text-[18px]">terminal</span><span class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-secondary ring-2 ring-surface-container-lowest animate-pulse"></span></div><span class="font-headline-md text-headline-md font-semibold tracking-tight text-on-surface">VoxLens</span></div><span class="px-1.5 py-0.5 rounded bg-surface-container-high text-secondary-fixed-dim font-label-xs text-label-xs uppercase tracking-wider">v2.4-prod</span></div><div class="px-margin pt-space-md pb-space-xs"><span class="font-label-xs text-label-xs uppercase tracking-wider text-outline">Workspaces &amp; Engine</span></div><nav class="flex flex-col gap-0.5 px-space-sm" data-active-classes="bg-surface-container-high text-primary font-semibold"><a class="flex items-center justify-between px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-body-md text-body-md group" data-path="overview" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px] text-outline group-hover:text-primary transition-colors">grid_view</span><span>Overview</span></div><span class="font-label-xs text-label-xs text-outline opacity-70">⌘1</span></a><a class="flex items-center justify-between px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-body-md text-body-md group" data-path="aspects" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px] text-outline group-hover:text-primary transition-colors">layers</span><span>Aspects</span></div><span class="font-label-xs text-label-xs text-outline opacity-70">⌘2</span></a><a class="flex items-center justify-between px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-body-md text-body-md group" data-path="ask-rag-sql" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px] text-outline group-hover:text-primary transition-colors">auto_awesome</span><span>Ask (RAG + SQL)</span></div><span class="font-label-xs text-label-xs text-outline opacity-70">⌘3</span></a><a class="flex items-center justify-between px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-body-md text-body-md group" data-path="models" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px] text-outline group-hover:text-primary transition-colors">memory</span><span>Models</span></div><span class="font-label-xs text-label-xs text-outline opacity-70">⌘4</span></a><a aria-current="page" class="flex items-center justify-between px-space-md py-space-sm rounded transition-colors group bg-surface-container-high text-primary font-semibold" data-path="drift-monitoring" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px] text-outline group-hover:text-primary transition-colors">radar</span><span>Drift Monitoring</span></div><span class="font-label-xs text-label-xs text-outline opacity-70">⌘5</span></a><a class="flex items-center justify-between px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-body-md text-body-md group" data-path="live-demo" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px] text-outline group-hover:text-primary transition-colors">play_circle</span><span>Live Demo</span></div><span class="font-label-xs text-label-xs text-outline opacity-70">⌘6</span></a></nav></div><div class="p-space-md m-space-sm rounded bg-surface-container-low/70 flex flex-col gap-space-sm"><div class="flex items-center justify-between"><span class="font-label-xs text-label-xs uppercase text-outline tracking-wider">Active Cluster</span><div class="flex items-center gap-1.5"><span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-tertiary"></span></span><span class="font-body-sm text-body-sm text-tertiary">us-east-2a</span></div></div><div class="flex flex-col gap-1 font-body-sm text-body-sm text-on-surface-variant"><div class="flex items-center justify-between"><span class="text-outline">HNSW Vector DB</span><span class="text-on-surface">200k vect</span></div><div class="flex items-center justify-between"><span class="text-outline">DistilBERT Serving</span><span class="text-secondary">p95: 14ms</span></div></div><div class="mt-space-xs pt-space-xs flex items-center justify-between text-outline font-label-xs text-label-xs"><span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">lock</span> mTLS Strict</span><span>TLSv1.3</span></div></div></aside><div class="pl-60 min-h-screen flex flex-col bg-surface"><header class="fixed top-0 left-60 right-0 h-14 bg-surface-container-lowest/80 backdrop-blur-xl z-40 flex items-center justify-between px-margin shadow-[0_1px_8px_rgba(0,0,0,0.3)]"><div class="flex items-center gap-space-sm font-label-sm text-label-sm text-outline"><span class="hover:text-on-surface transition-colors cursor-pointer uppercase tracking-wider">WORKSPACE</span><span class="text-outline-variant">/</span><span class="hover:text-on-surface transition-colors cursor-pointer text-on-surface-variant">vo-intelligence</span><span class="text-outline-variant">/</span><span class="text-primary font-medium flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span>prod-stream</span></div><div class="flex items-center gap-space-md"><div class="hidden xl:flex items-center gap-space-sm"><div class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-low text-on-surface font-label-xs text-label-xs"><span class="w-2 h-2 rounded-full bg-tertiary shadow-[0_0_8px_rgba(78,222,163,0.8)]"></span><span class="tracking-wider uppercase text-outline">HEALTH:</span><span class="text-tertiary font-semibold">OK</span></div><div class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-low text-on-surface font-label-xs text-label-xs"><span class="material-symbols-outlined text-[14px] text-secondary">database</span><span class="text-outline">VDB:</span><span class="text-on-surface font-body-sm text-body-sm">qdrant-prod</span></div><div class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-low text-on-surface font-label-xs text-label-xs"><span class="material-symbols-outlined text-[14px] text-primary">neurology</span><span class="text-outline">MODEL:</span><span class="text-on-surface font-body-sm text-body-sm">roberta-l-v4.2 / distilbert-quant</span></div><div class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-low text-on-surface font-label-xs text-label-xs"><span class="material-symbols-outlined text-[14px] text-tertiary animate-spin">sync</span><span class="text-outline">DAG:</span><span class="text-tertiary font-body-sm text-body-sm">voc_daily [04:00 UTC]</span></div></div><div class="flex items-center gap-space-sm pl-space-sm"><button class="w-8 h-8 rounded bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined text-[18px]">search</span></button><button class="w-8 h-8 rounded bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors relative"><span class="material-symbols-outlined text-[18px]">notifications</span><span class="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-primary"></span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-space-xs"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-14 bg-surface flex-1 px-margin py-margin"><div class="flex flex-col w-full gap-space-lg">
+<!-- Operational Header Block -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-md p-space-lg rounded-xl bg-surface-container-low shadow-sm">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-sm font-label-xs text-label-xs tracking-wider text-outline uppercase">
+<span class="text-primary font-semibold">05</span>
+<span class="text-outline-variant">/</span>
+<span>PRODUCTION STABILITY &amp; EVIDENTLY DRIFT</span>
+<span class="text-outline-variant">•</span>
+<span class="text-secondary font-medium">PIPELINE: PROD-STREAM-US2</span>
+</div>
+<div class="flex flex-wrap items-baseline gap-x-space-md gap-y-space-xs">
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight font-semibold">Feature &amp; Prediction Drift Monitor</h1>
+<div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-tertiary-container/30 text-tertiary font-label-xs text-label-xs font-semibold tracking-wider">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-tertiary"></span>
+</span>
+          NO DRIFT DETECTED
+        </div>
+</div>
+<div class="flex flex-wrap items-center gap-space-md pt-space-xs font-body-sm text-body-sm text-outline">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-outline">calendar_today</span>
+<span>Window: <span class="text-on-surface-variant font-medium">2025-05-07 to 2025-05-14 (7d rolling)</span></span>
+</div>
+<span class="text-outline-variant">•</span>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-outline">hub</span>
+<span>DAG: <span class="text-secondary font-medium">voc_daily</span></span>
+</div>
+<span class="text-outline-variant">•</span>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-outline">fingerprint</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant truncate max-w-[280px]">scheduled__2025-05-14T02:00:00+00:00</span>
+</div>
+</div>
+</div>
+<!-- Quick Actions & Status Pill -->
+<div class="flex items-center gap-space-sm self-start lg:self-center shrink-0">
+<div class="px-space-md py-1.5 rounded bg-surface-container flex items-center gap-2 font-label-xs text-label-xs text-outline">
+<span class="material-symbols-outlined text-[16px] text-tertiary">verified_user</span>
+<span>EVIDENTLY RUNTIME: <span class="text-on-surface">NOMINAL</span></span>
+</div>
+<button class="h-8 px-space-md rounded bg-primary text-on-primary hover:bg-primary-container transition-all flex items-center gap-1.5 font-label-sm text-label-sm font-semibold shadow-sm cursor-pointer active:scale-95" onclick="navigator.clipboard.writeText('reports/drift/voc_daily_2025-05-14T02-00-00Z.html'); const el = document.getElementById('copied-toast'); el.classList.remove('opacity-0'); setTimeout(()=&gt;el.classList.add('opacity-0'), 2000);">
+<span class="material-symbols-outlined text-[16px]">download</span>
+<span>Export Report</span>
+</button>
+</div>
+</div>
+<!-- Telemetry 3-Card Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Drift Share Metric -->
+<div class="p-space-lg rounded-xl bg-surface-container-low shadow-sm flex flex-col justify-between relative overflow-hidden group">
+<div class="flex items-start justify-between">
+<div class="flex flex-col gap-0.5">
+<span class="font-label-xs text-label-xs uppercase tracking-wider text-outline">DRIFT SHARE</span>
+<span class="font-body-sm text-body-sm text-outline">Evaluated 5 production features</span>
+</div>
+<div class="w-8 h-8 rounded bg-surface-container flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+</div>
+</div>
+<div class="my-space-md flex items-baseline gap-space-sm">
+<span class="font-headline-xl text-headline-xl font-bold tracking-tight text-tertiary">0.0%</span>
+<span class="font-label-sm text-label-sm text-outline">drifted features</span>
+</div>
+<div class="pt-space-xs flex flex-col gap-1.5">
+<div class="w-full h-1.5 rounded-full bg-surface-container overflow-hidden flex">
+<div class="h-full bg-tertiary w-0" style="width: 0%;"></div>
+<div class="h-full bg-surface-container-high w-full"></div>
+</div>
+<div class="flex items-center justify-between font-label-xs text-label-xs text-outline">
+<span>0 / 5 drifted</span>
+<span>Threshold: <strong class="text-on-surface">0.30</strong> (30%)</span>
+</div>
+</div>
+</div>
+<!-- Reference Baseline Metric -->
+<div class="p-space-lg rounded-xl bg-surface-container-low shadow-sm flex flex-col justify-between group">
+<div class="flex items-start justify-between">
+<div class="flex flex-col gap-0.5">
+<span class="font-label-xs text-label-xs uppercase tracking-wider text-outline">REFERENCE BASELINE</span>
+<span class="font-body-sm text-body-sm text-outline">Golden Dataset (Static anchor)</span>
+</div>
+<div class="w-8 h-8 rounded bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[18px]">history_toggle_off</span>
+</div>
+</div>
+<div class="my-space-md flex items-baseline gap-space-sm">
+<span class="font-headline-xl text-headline-xl font-bold tracking-tight text-on-surface">124,800</span>
+<span class="font-label-sm text-label-sm text-outline">rows</span>
+</div>
+<div class="pt-space-xs flex items-center justify-between font-label-xs text-label-xs text-outline">
+<span class="flex items-center gap-1 text-on-surface-variant font-medium">
+<span class="material-symbols-outlined text-[14px] text-secondary">dataset</span>
+          Baseline Q1-2025
+        </span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container font-label-xs text-label-xs text-secondary-fixed">Frozen Snap</span>
+</div>
+</div>
+<!-- Current Batch Metric -->
+<div class="p-space-lg rounded-xl bg-surface-container-low shadow-sm flex flex-col justify-between group">
+<div class="flex items-start justify-between">
+<div class="flex flex-col gap-0.5">
+<span class="font-label-xs text-label-xs uppercase tracking-wider text-outline">CURRENT INGESTION BATCH</span>
+<span class="font-body-sm text-body-sm text-outline">Active production window</span>
+</div>
+<div class="w-8 h-8 rounded bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">move_to_inbox</span>
+</div>
+</div>
+<div class="my-space-md flex items-baseline gap-space-sm">
+<span class="font-headline-xl text-headline-xl font-bold tracking-tight text-on-surface">18,432</span>
+<span class="font-label-sm text-label-sm text-outline">rows</span>
+</div>
+<div class="pt-space-xs flex items-center justify-between font-label-xs text-label-xs text-outline">
+<span class="flex items-center gap-1 text-on-surface-variant font-medium">
+<span class="material-symbols-outlined text-[14px] text-primary">update</span>
+          Last 7d production batch
+        </span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container font-label-xs text-label-xs text-tertiary">Live Partition</span>
+</div>
+</div>
+</div>
+<!-- Main Feature Divergence Matrix Deck -->
+<div class="flex flex-col rounded-xl bg-surface-container-low shadow-sm overflow-hidden">
+<!-- Header of Matrix -->
+<div class="px-space-lg py-space-md bg-surface-container-low flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="font-headline-md text-headline-md text-on-surface font-semibold">Feature Divergence Breakdown</span>
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-xs text-label-xs text-tertiary font-medium">5 Monitored Signals</span>
+</div>
+<div class="flex items-center gap-space-md text-outline font-label-xs text-label-xs">
+<span class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+          All tests below drift threshold (&lt; 0.10)
+        </span>
+<span class="text-outline-variant">|</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">p-val cutoff: 0.05</span>
+</div>
+</div>
+<!-- Table Container -->
+<div class="overflow-x-auto w-full">
+<table class="w-full text-left font-body-md text-body-md border-collapse">
+<thead>
+<tr class="bg-surface-container-high/60 text-outline font-label-xs text-label-xs uppercase tracking-wider">
+<th class="py-space-md px-space-lg font-medium">FEATURE NAME</th>
+<th class="py-space-md px-space-md font-medium">DIVERGENCE SCORE</th>
+<th class="py-space-md px-space-md font-medium">SCORE DISTRIBUTION</th>
+<th class="py-space-md px-space-md font-medium">STATISTICAL METHOD</th>
+<th class="py-space-md px-space-lg text-right font-medium">DRIFT STATUS</th>
+</tr>
+</thead>
+<tbody class="text-on-surface">
+<!-- Row 1: text_length -->
+<tr class="hover:bg-surface-container/60 transition-colors group">
+<td class="py-space-md px-space-lg font-body-md text-body-md">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-outline group-hover:text-primary transition-colors">notes</span>
+<span class="font-semibold text-on-surface">text_length</span>
+<span class="font-label-xs text-label-xs text-outline px-1.5 py-0.5 rounded bg-surface-container">Continuous</span>
+</div>
+</td>
+<td class="py-space-md px-space-md font-label-md text-label-md font-semibold text-on-surface">
+              0.0312
+            </td>
+<td class="py-space-md px-space-md w-48">
+<div class="flex items-center gap-space-sm">
+<div class="w-28 h-2 rounded bg-surface-container overflow-hidden">
+<div class="h-full bg-tertiary rounded" style="width: 31%;"></div>
+</div>
+<span class="font-label-xs text-label-xs text-outline">3.1%</span>
+</div>
+</td>
+<td class="py-space-md px-space-md font-body-sm text-body-sm text-on-surface-variant">
+              Wasserstein Distance
+            </td>
+<td class="py-space-md px-space-lg text-right">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-tertiary-container/20 text-tertiary font-label-xs text-label-xs font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                Stable / No Drift
+              </span>
+</td>
+</tr>
+<!-- Row 2: word_count -->
+<tr class="bg-surface-container-low/40 hover:bg-surface-container/60 transition-colors group">
+<td class="py-space-md px-space-lg font-body-md text-body-md">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-outline group-hover:text-primary transition-colors">format_list_numbered</span>
+<span class="font-semibold text-on-surface">word_count</span>
+<span class="font-label-xs text-label-xs text-outline px-1.5 py-0.5 rounded bg-surface-container">Continuous</span>
+</div>
+</td>
+<td class="py-space-md px-space-md font-label-md text-label-md font-semibold text-on-surface">
+              0.0284
+            </td>
+<td class="py-space-md px-space-md w-48">
+<div class="flex items-center gap-space-sm">
+<div class="w-28 h-2 rounded bg-surface-container overflow-hidden">
+<div class="h-full bg-tertiary rounded" style="width: 28%;"></div>
+</div>
+<span class="font-label-xs text-label-xs text-outline">2.8%</span>
+</div>
+</td>
+<td class="py-space-md px-space-md font-body-sm text-body-sm text-on-surface-variant">
+              Wasserstein Distance
+            </td>
+<td class="py-space-md px-space-lg text-right">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-tertiary-container/20 text-tertiary font-label-xs text-label-xs font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                Stable / No Drift
+              </span>
+</td>
+</tr>
+<!-- Row 3: non_ascii_share -->
+<tr class="hover:bg-surface-container/60 transition-colors group">
+<td class="py-space-md px-space-lg font-body-md text-body-md">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-outline group-hover:text-primary transition-colors">translate</span>
+<span class="font-semibold text-on-surface">non_ascii_share</span>
+<span class="font-label-xs text-label-xs text-outline px-1.5 py-0.5 rounded bg-surface-container">Ratio [0,1]</span>
+</div>
+</td>
+<td class="py-space-md px-space-md font-label-md text-label-md font-semibold text-on-surface">
+              0.0149
+            </td>
+<td class="py-space-md px-space-md w-48">
+<div class="flex items-center gap-space-sm">
+<div class="w-28 h-2 rounded bg-surface-container overflow-hidden">
+<div class="h-full bg-tertiary rounded" style="width: 15%;"></div>
+</div>
+<span class="font-label-xs text-label-xs text-outline">1.5%</span>
+</div>
+</td>
+<td class="py-space-md px-space-md font-body-sm text-body-sm text-on-surface-variant">
+              KS-Test (Kolmogorov-Smirnov)
+            </td>
+<td class="py-space-md px-space-lg text-right">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-tertiary-container/20 text-tertiary font-label-xs text-label-xs font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                Stable / No Drift
+              </span>
+</td>
+</tr>
+<!-- Row 4: confidence -->
+<tr class="bg-surface-container-low/40 hover:bg-surface-container/60 transition-colors group">
+<td class="py-space-md px-space-lg font-body-md text-body-md">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-outline group-hover:text-primary transition-colors">network_check</span>
+<span class="font-semibold text-on-surface">confidence</span>
+<span class="font-label-xs text-label-xs text-outline px-1.5 py-0.5 rounded bg-surface-container">Logits Softmax</span>
+</div>
+</td>
+<td class="py-space-md px-space-md font-label-md text-label-md font-semibold text-on-surface">
+              0.0195
+            </td>
+<td class="py-space-md px-space-md w-48">
+<div class="flex items-center gap-space-sm">
+<div class="w-28 h-2 rounded bg-surface-container overflow-hidden">
+<div class="h-full bg-tertiary rounded" style="width: 20%;"></div>
+</div>
+<span class="font-label-xs text-label-xs text-outline">2.0%</span>
+</div>
+</td>
+<td class="py-space-md px-space-md font-body-sm text-body-sm text-on-surface-variant">
+              KS-Test (Kolmogorov-Smirnov)
+            </td>
+<td class="py-space-md px-space-lg text-right">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-tertiary-container/20 text-tertiary font-label-xs text-label-xs font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                Stable / No Drift
+              </span>
+</td>
+</tr>
+<!-- Row 5: predicted_label -->
+<tr class="hover:bg-surface-container/60 transition-colors group">
+<td class="py-space-md px-space-lg font-body-md text-body-md">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-outline group-hover:text-primary transition-colors">category</span>
+<span class="font-semibold text-on-surface">predicted_label</span>
+<span class="font-label-xs text-label-xs text-outline px-1.5 py-0.5 rounded bg-surface-container">Categorical (Aspects)</span>
+</div>
+</td>
+<td class="py-space-md px-space-md font-label-md text-label-md font-semibold text-on-surface">
+              0.0410
+            </td>
+<td class="py-space-md px-space-md w-48">
+<div class="flex items-center gap-space-sm">
+<div class="w-28 h-2 rounded bg-surface-container overflow-hidden">
+<div class="h-full bg-tertiary rounded" style="width: 41%;"></div>
+</div>
+<span class="font-label-xs text-label-xs text-outline">4.1%</span>
+</div>
+</td>
+<td class="py-space-md px-space-md font-body-sm text-body-sm text-on-surface-variant">
+              PSI (Population Stability Index)
+            </td>
+<td class="py-space-md px-space-lg text-right">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-tertiary-container/20 text-tertiary font-label-xs text-label-xs font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                Stable / No Drift
+              </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Inner Summary Banner -->
+<div class="px-space-lg py-space-sm bg-surface-container-high/40 flex items-center justify-between text-outline font-label-xs text-label-xs">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-tertiary">check_circle</span>
+<span>All 5 features satisfy strict Neyman-Pearson significance testing (alpha=0.01).</span>
+</div>
+<div class="flex items-center gap-3">
+<span>EXECUTION DURATION: <strong class="text-on-surface">1,420 ms</strong></span>
+<span>MEMORY PEAK: <strong class="text-on-surface">184 MB</strong></span>
+</div>
+</div>
+</div>
+<!-- Visual Density Split Deck: Historical Drift Chart & Telemetry Vector View -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-space-md">
+<!-- 7-Day Rolling Trend SVG Sparkline Card -->
+<div class="lg:col-span-2 p-space-lg rounded-xl bg-surface-container-low shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex flex-col gap-0.5">
+<span class="font-headline-md text-headline-md text-on-surface font-semibold">7-Day Drift Velocity Trend</span>
+<span class="font-body-sm text-body-sm text-outline">Maximum observed feature divergence per scheduled run</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-xs text-label-xs text-tertiary flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> max 0.0410
+          </span>
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-xs text-label-xs text-error/80 flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span> threshold 0.3000
+          </span>
+</div>
+</div>
+<!-- Trend Area SVG -->
+<div class="w-full h-36 relative mt-space-sm flex items-end">
+<svg class="w-full h-full text-tertiary overflow-visible" preserveaspectratio="none" viewbox="0 0 600 120">
+<defs>
+<lineargradient id="driftGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="currentColor" stop-opacity="0.3"></stop>
+<stop offset="100%" stop-color="currentColor" stop-opacity="0.0"></stop>
+</lineargradient>
+<lineargradient id="thresholdLine" x1="0" x2="1" y1="0" y2="0">
+<stop offset="0%" stop-color="#ffb4ab" stop-opacity="0.4"></stop>
+<stop offset="100%" stop-color="#ffb4ab" stop-opacity="0.8"></stop>
+</lineargradient>
+</defs>
+<!-- Threshold baseline at y=20 (representing 0.30) -->
+<line stroke="#ffb4ab" stroke-dasharray="4 4" stroke-opacity="0.6" stroke-width="1.5" x1="0" x2="600" y1="20" y2="20"></line>
+<text fill="#ffb4ab" font-family="JetBrains Mono" font-size="9" opacity="0.8" text-anchor="end" x="590" y="16">DRIFT LIMIT (0.30)</text>
+<!-- Area fill -->
+<path d="M 0,110 L 0,98 L 100,94 L 200,102 L 300,92 L 400,96 L 500,89 L 600,93 L 600,120 L 0,120 Z" fill="url(#driftGradient)"></path>
+<!-- Smooth line chart -->
+<path d="M 0,98 L 100,94 L 200,102 L 300,92 L 400,96 L 500,89 L 600,93" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<!-- Nodes on line -->
+<circle class="fill-surface stroke-tertiary" cx="0" cy="98" r="3" stroke-width="2"></circle>
+<circle class="fill-surface stroke-tertiary" cx="100" cy="94" r="3" stroke-width="2"></circle>
+<circle class="fill-surface stroke-tertiary" cx="200" cy="102" r="3" stroke-width="2"></circle>
+<circle class="fill-surface stroke-tertiary" cx="300" cy="92" r="3" stroke-width="2"></circle>
+<circle class="fill-surface stroke-tertiary" cx="400" cy="96" r="3" stroke-width="2"></circle>
+<circle class="fill-surface stroke-tertiary" cx="500" cy="89" r="3" stroke-width="2"></circle>
+<circle class="fill-tertiary stroke-surface-container" cx="600" cy="93" r="3.5" stroke-width="2"></circle>
+</svg>
+</div>
+<div class="flex items-center justify-between pt-space-sm font-label-xs text-label-xs text-outline">
+<span>05-08 02:00</span>
+<span>05-09 02:00</span>
+<span>05-10 02:00</span>
+<span>05-11 02:00</span>
+<span>05-12 02:00</span>
+<span>05-13 02:00</span>
+<span class="text-tertiary font-semibold">05-14 (Latest)</span>
+</div>
+</div>
+<!-- Cluster Drift Profile Visualizer -->
+<div class="p-space-lg rounded-xl bg-surface-container-low shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-headline-md text-headline-md text-on-surface font-semibold">VDB Index Stability</span>
+<span class="material-symbols-outlined text-[18px] text-secondary">memory</span>
+</div>
+<p class="font-body-sm text-body-sm text-outline mb-space-md">Qdrant dense embeddings centroid shift across 200k documents.</p>
+<div class="flex flex-col gap-space-sm">
+<div class="p-space-sm rounded bg-surface-container flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-outline">Centroid Distance Δ</span>
+<span class="font-body-sm text-body-sm text-on-surface font-semibold">0.0084 rad</span>
+</div>
+<div class="p-space-sm rounded bg-surface-container flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-outline">Semantic Coherence</span>
+<span class="font-body-sm text-body-sm text-tertiary font-semibold">99.91%</span>
+</div>
+<div class="p-space-sm rounded bg-surface-container flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-outline">Out-of-Vocabulary Ratio</span>
+<span class="font-body-sm text-body-sm text-secondary font-semibold">0.0003</span>
+</div>
+</div>
+</div>
+<div class="pt-space-md flex items-center gap-2 font-label-xs text-label-xs text-outline">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span>Embeddings Space: <strong class="text-on-surface font-mono">text-embedding-3-small (1536d)</strong></span>
+</div>
+</div>
+</div>
+<!-- Footnote & Artifact Report Card -->
+<div class="p-space-lg rounded-xl bg-surface-container-low shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-space-md relative">
+<div class="flex flex-col gap-1 min-w-0">
+<div class="flex items-center gap-space-sm font-label-xs text-label-xs uppercase tracking-wider text-outline">
+<span class="material-symbols-outlined text-[16px] text-primary">description</span>
+<span>ARTIFACT ARTIFACT LOCATION</span>
+</div>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="font-body-sm text-body-sm text-on-surface font-mono truncate select-all bg-surface-container px-2 py-1 rounded">
+          HTML Report: reports/drift/voc_daily_2025-05-14T02-00-00Z.html
+        </span>
+<button class="p-1 rounded bg-surface-container text-outline hover:text-on-surface hover:bg-surface-container-high transition-colors cursor-pointer shrink-0" onclick="navigator.clipboard.writeText('reports/drift/voc_daily_2025-05-14T02-00-00Z.html'); const el = document.getElementById('copied-toast'); el.classList.remove('opacity-0'); setTimeout(()=&gt;el.classList.add('opacity-0'), 2000);" title="Copy path">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+<p class="font-label-xs text-label-xs text-outline pt-1">
+        Thresholds derived from <code class="text-on-surface-variant font-mono">configs/drift.yaml</code> • Evidently <code class="text-secondary font-mono">v0.4.15</code>
+</p>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<a class="px-space-md py-1.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors font-label-sm text-label-sm flex items-center gap-1.5" href="#">
+<span class="material-symbols-outlined text-[16px] text-outline">open_in_new</span>
+<span>Open Raw HTML</span>
+</a>
+<a class="px-space-md py-1.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors font-label-sm text-label-sm flex items-center gap-1.5" href="#">
+<span class="material-symbols-outlined text-[16px] text-outline">data_object</span>
+<span>Inspect JSON</span>
+</a>
+</div>
+<!-- Copy Toast Confirmation -->
+<div class="absolute bottom-2 right-4 px-3 py-1 rounded bg-primary text-on-primary font-label-xs text-label-xs opacity-0 transition-opacity pointer-events-none shadow-md" id="copied-toast">
+      Copied artifact path to clipboard
+    </div>
+</div>
+</div></main></div><script src="/stitch/bridge.js" defer></script></body></html>
