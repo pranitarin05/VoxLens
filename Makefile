@@ -234,3 +234,9 @@ frontend-run:
 ## Phase 11: serve the built SPA (needs the image built after the Docker disk move)
 dashboard-up:
 	docker compose --profile frontend up -d --build dashboard
+
+.PHONY: smoke
+
+## Phase 12: read-only 1000-row end-to-end check (<5 min, results/smoke.json)
+smoke:
+	$(VENV_PY) scripts/smoke.py --n 1000

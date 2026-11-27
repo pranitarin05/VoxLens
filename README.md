@@ -20,7 +20,7 @@ Spec: [`docs/PRD.md`](docs/PRD.md). Flow: [`flow.md`](flow.md). Decisions: [`dec
 | 9 RAG | done (owner review pending) | 200k stratified MiniLM embeddings in pgvector + HNSW; top-20 to keep-8 retrieval; whitelisted SQL router for analytical questions; strict grounded JSON with citations + abstention; `/v1/ask`. Gold: 20 analytical (100% numeric match to independent SQL), 30 qualitative (hit@8 96.7%, faithfulness 93.1%), 10 unanswerable (80% abstained). Owner must review `eval/rag_gold.jsonl` and spot-check 20 answers. `results/rag_eval.md`. |
 | 10 Airflow + drift | done locally (image build pending Docker disk move) | `voc_daily` DAG: check -> clean -> load -> score -> aspects -> embed -> drift, retries=2. Deterministic normal/drifted incoming batches; Evidently 0.7.23 report on five features + `drift_reports` row. Measured: normal `drift_detected=False` (share 0.0), drifted batch `True` (share 0.6); all DAG task commands ran locally and re-runs inserted 0 rows. Airflow 2.11.2 image is profile-gated. `docs/decisions/phase10_orchestration.md`. |
 | 11 Dashboard | done locally (image build pending Docker disk move) | React 19 + TypeScript + Vite SPA with six pages: overview, aspect explorer, Ask (sources/abstentions), model comparison, monitoring, live demo. Backend gained CORS, `/v1/model-comparison` and `/v1/drift/latest`. Pinned deps, 5 Vitest tests, clean typecheck and production build; CI has a Node job. `docs/decisions/phase11_frontend.md`. |
-| 12 | in progress | Final packaging / smoke / architecture docs |
+| 12 Packaging | done | `docs/architecture.md` Mermaid diagrams, read-only `make smoke` (1,000 rows in **17.47 s**, `results/smoke.json`), CI green on Python + Node, acceptance checklist below. Remaining items need owner action (gold reviews, Docker disk move, container UI run, demo video). |
 
 Row counts come from `make ingest` / `clean` / `splits` / `db-load` runs (2026-10-27/29). Benchmarks are in the CSV (measured, not estimated).
 
@@ -79,6 +79,17 @@ Phase 7 also needs the spaCy model (not on PyPI as a normal dep):
 ```bash
 python -m pip install "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl"
 ```
+
+## Acceptance checklist
+
+- [x] Phases 0-11 code, tests and documented decisions (`decision.md`, `docs/decisions/`).
+- [x] Python CI job green on the final Phase 11 commit; Node CI job green.
+- [x] Read-only `make smoke` produces `results/smoke.json` in under 5 minutes.
+- [ ] Owner reviews/corrects `eval/aspect_gold.jsonl` (100 sentences) and reruns `make aspects-eval`.
+- [ ] Owner reviews `eval/rag_gold.jsonl` (30 draft key points, 10 unanswerable) and manually checks 20 RAG answers as required by PRD section 10.
+- [ ] Move the Docker disk image from `C:\Users\asus\AppData\Local\Docker\wsl\disk\` to `D:\Docker` in Docker Desktop -> Settings -> Resources -> Advanced (D6), then rebuild the API/Airflow/frontend images.
+- [ ] After the disk move: `make airflow-db`, `make airflow-up`, `make dashboard-up`, trigger `voc_daily` manually and confirm one UI run.
+- [ ] Record a 2-3 minute demo video walking the six dashboard pages and a drifted batch.
 
 ## Licence
 

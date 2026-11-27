@@ -210,6 +210,14 @@ Rules: never rewrite history; append new decisions; only measured facts.
 
 ---
 
+## D26 - 2026-11-27 - Final packaging (Phase 12)
+
+- **Choice:** `docs/architecture.md` with Mermaid diagrams for batch flow, DAG, RAG router and drift decision; a read-only `scripts/smoke.py` (1,000 rows: clean -> TF-IDF scoring -> aspect extraction -> Evidently report -> API contract -> Postgres read) writing measured timings to `results/smoke.json`; a final owner/acceptance checklist in the README.
+- **Why read-only:** the smoke check must not pollute the production corpus or the deliberately drifted demo batch; it reads Postgres but inserts nothing.
+- **Status:** decided; the remaining checklist items need the owner (gold reviews, Docker disk move, container builds, demo video).
+
+---
+
 ## Open items (tracked, not decisions yet)
 
 | Item | Needed by | Status |

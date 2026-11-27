@@ -1,0 +1,33 @@
+{
+  "generated_at": "2026-11-27T16:58:28Z",
+  "n_requested": 1000,
+  "elapsed_s": 17.47,
+  "stages": {
+    "clean": {
+      "rows": 1000,
+      "ms": 126.87
+    },
+    "score": {
+      "rows": 1000,
+      "ms": 649.85
+    },
+    "aspects": {
+      "rows": 57,
+      "ms": 12168.91
+    },
+    "drift": {
+      "drift_detected": false,
+      "ms": 3760.66
+    },
+    "api": {
+      "health": 200,
+      "predict": 200,
+      "ask_disabled": 501,
+      "label": "positive"
+    },
+    "db_readonly": {
+      "reviews": 3025484
+    }
+  },
+  "writes_to_database": false
+}
