@@ -34,6 +34,7 @@ class Settings:
     embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
     embedding_device: str = "cpu"
     rag_keep: int = 8
+    cors_origins: str = "*"
 
     @classmethod
     def from_env(cls) -> Settings:
@@ -53,6 +54,7 @@ class Settings:
             ),
             embedding_device=os.environ.get("API_EMBED_DEVICE", "cpu"),
             rag_keep=int(os.environ.get("API_RAG_KEEP", "8")),
+            cors_origins=os.environ.get("API_CORS_ORIGINS", "*"),
         )
 
 

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import csv
 import json
 import logging
 import sys
@@ -9,9 +10,11 @@ import time
 import uuid
 from collections.abc import AsyncIterator, Awaitable, Callable
 from datetime import UTC, date, datetime
+from pathlib import Path
 from typing import Annotated, Any
 
 from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi.middleware.cors import CORSMiddleware
 from starlette.responses import JSONResponse, Response
 
 from voc.api.deps import (
@@ -44,6 +47,55 @@ from voc.db.queries import fetch_top_aspects, fetch_trend
 from voc.models.llm_zero_shot import LLMError, SpendCapExceeded
 
 LOGGER = logging.getLogger("voc.api")
+COMPARISON_PATH = Path("results/model_comparison.csv")
+NUMERIC_COLUMNS = {
+    "n",
+    "accuracy",
+    "macro_f1",
+    "single_p50_ms",
+    "single_p95_ms",
+    "single_p99_ms",
+    "batch_p50_ms",
+    "batch_throughput_per_s",
+    "preds_per_hour",
+    "assumed_usd_per_hour",
+    "cost_per_1k_usd",
+    "monthly_cost_usd",
+    "precision_negative",
+    "recall_negative",
+    "f1_negative",
+    "precision_neutral",
+    "recall_neutral",
+    "f1_neutral",
+    "precision_positive",
+    "recall_positive",
+    "f1_positive",
+    "avg_input_tokens",
+    "avg_output_tokens",
+    "parse_failure_rate",
+    "run_spend_usd",
+    "live_latency_n",
+    "cumulative_spend_usd",
+}
+
+
+def read_comparison(path: Path = COMPARISON_PATH, dataset: str | None = None) -> list[dict]:
+    """Read the measured benchmark CSV; numeric columns become JSON numbers."""
+    rows: list[dict] = []
+    with path.open(newline="", encoding="utf-8") as handle:
+        for raw in csv.DictReader(handle):
+            if dataset and raw.get("dataset") != dataset:
+                continue
+            row: dict[str, Any] = {}
+            for key, value in raw.items():
+                if value is None or value == "":
+                    row[key] = None
+                elif key in NUMERIC_COLUMNS:
+                    row[key] = float(value)
+                else:
+                    row[key] = value
+            rows.append(row)
+    return rows
 
 
 class JsonFormatter(logging.Formatter):
@@ -87,6 +139,7 @@ def create_app(
     rag_factory: Callable[[Settings], Any] | None = None,
     db_ping: Callable[[], bool] | None = None,
     request_sink: Callable[[list[tuple[str, str, float, str, int]]], bool] | None = None,
+    conn_factory: Callable[[], Any] | None = None,
 ) -> FastAPI:
     """Build the API; factories are injectable so tests avoid torch/spaCy."""
     settings = settings or Settings.from_env()
@@ -95,6 +148,7 @@ def create_app(
     rag_factory = rag_factory or build_rag_service
     db_ping = db_ping or ping_database
     request_sink = request_sink or log_requests
+    conn_factory = conn_factory or db_connection
     configure_logging()
 
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
@@ -104,6 +158,7 @@ def create_app(
         app.state.rag = rag_factory(settings)
         app.state.db_ping = db_ping
         app.state.request_sink = request_sink
+        app.state.conn_factory = conn_factory
         LOGGER.info(
             json.dumps(
                 {
@@ -118,6 +173,14 @@ def create_app(
         yield
 
     app = FastAPI(title="VoxLens API", version="1.0.0", lifespan=lifespan)
+    origins = [origin.strip() for origin in settings.cors_origins.split(",") if origin.strip()]
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=origins,
+        allow_credentials="*" not in origins,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
 
     @app.middleware("http")
     async def request_context(
@@ -298,6 +361,43 @@ def create_app(
             citations=result.citations,
             parse_failed=result.parse_failed,
         )
+
+    @app.get("/v1/model-comparison")
+    def model_comparison(
+        dataset: Annotated[str | None, Query(max_length=32)] = None,
+    ) -> dict[str, Any]:
+        """Measured model comparison rows from results/model_comparison.csv."""
+        if not COMPARISON_PATH.exists():
+            raise HTTPException(status_code=404, detail="model comparison results not found")
+        return {"rows": read_comparison(dataset=dataset), "path": COMPARISON_PATH.as_posix()}
+
+    @app.get("/v1/drift/latest")
+    def drift_latest(request: Request) -> dict[str, Any]:
+        """Latest drift report (or null) for the monitoring page."""
+        try:
+            with request.app.state.conn_factory() as conn, conn.cursor() as cur:
+                cur.execute(
+                    "SELECT id, window_start, window_end, drift_detected, "
+                    "details, report_path, created_at FROM drift_reports "
+                    "ORDER BY id DESC LIMIT 1"
+                )
+                row = cur.fetchone()
+        except Exception as exc:  # noqa: BLE001 - surface a 503, not a stack trace
+            LOGGER.exception("drift-latest query failed")
+            raise HTTPException(status_code=503, detail="database unavailable") from exc
+        if row is None:
+            return {"report": None}
+        return {
+            "report": {
+                "id": int(row[0]),
+                "window_start": row[1],
+                "window_end": row[2],
+                "drift_detected": bool(row[3]),
+                "details": row[4],
+                "report_path": row[5],
+                "created_at": row[6],
+            }
+        }
 
     return app
 

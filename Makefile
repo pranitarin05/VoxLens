@@ -212,3 +212,25 @@ airflow-db:
 ## Phase 10: orchestration + drift tests
 phase10-test:
 	$(VENV_PY) -m pytest -q tests/test_phase10_monitoring.py
+
+.PHONY: frontend-install frontend-test frontend-build frontend-run dashboard-up
+
+## Phase 11: install pinned frontend dependencies
+frontend-install:
+	cd frontend && npm ci
+
+## Phase 11: Vitest unit tests
+frontend-test:
+	cd frontend && npm test
+
+## Phase 11: TypeScript typecheck + Vite production build
+frontend-build:
+	cd frontend && npm run lint && npm run build
+
+## Phase 11: local dev server (proxies /api to 127.0.0.1:8000)
+frontend-run:
+	cd frontend && npm run dev
+
+## Phase 11: serve the built SPA (needs the image built after the Docker disk move)
+dashboard-up:
+	docker compose --profile frontend up -d --build dashboard

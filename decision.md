@@ -199,6 +199,17 @@ Rules: never rewrite history; append new decisions; only measured facts.
 
 ---
 
+## D25 - 2026-11-27 - React dashboard replaces Streamlit (Phase 11)
+
+- **Choice:** React 19 + TypeScript + Vite 8 + Tailwind 4 + Recharts 3 + TanStack Query 5 SPA with six pages (overview, aspects, ask, model comparison, monitoring, live demo). It supersedes the Streamlit sketch in PRD section 13; the old stub stays unused.
+- **Why these versions:** checked with `npm view` before pinning; jsdom pinned to 29.1.1 because 31.x requires Node >= 24.15 and the installed Node is 24.13.1. All versions are exact in `frontend/package.json` and `package-lock.json`.
+- **API additions:** `API_CORS_ORIGINS` (default `*`), `/v1/model-comparison` from the measured CSV (numeric columns converted), `/v1/drift/latest` (null when empty). Verified live: 3 comparison rows, drift id 7 detected with share 0.6, CORS preflight 200.
+- **Measured:** `npm run lint` clean, `npm test` 5 passed, `npm run build` succeeded (698 kB JS chunk warning), Python suite 102 passed / CI-replica 90 passed + 4 skipped. `Dockerfile.frontend` uses verified `node:24-alpine` and `nginx:1.29-alpine` tags.
+- **Consequence:** CI has a Node job (npm ci, lint, test, build). The nginx image is profile-gated and not built while D6 is pending; no container run is claimed.
+- **Status:** decided; container run pending Docker disk move.
+
+---
+
 ## Open items (tracked, not decisions yet)
 
 | Item | Needed by | Status |

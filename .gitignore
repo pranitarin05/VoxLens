@@ -60,6 +60,10 @@ htmlcov/
 Thumbs.db
 Desktop.ini
 
+# Frontend (build outputs only; package-lock.json is committed)
+frontend/node_modules/
+frontend/dist/
+
 # Airflow
 airflow/logs/
 airflow/*.db

@@ -94,5 +94,18 @@ services:
       postgres:
         condition: service_healthy
 
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    profiles: ["frontend"]
+    container_name: voc-dashboard
+    restart: unless-stopped
+    ports:
+      - "${DASHBOARD_PORT:-5173}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+
 volumes:
   pgdata:
