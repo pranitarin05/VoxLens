@@ -1,0 +1,22 @@
+FROM apache/airflow:2.11.2-python3.11
+
+USER root
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends git libglib2.0-0 \
+    && rm -rf /var/lib/apt/lists/*
+USER airflow
+
+ENV VOX_HOME=/opt/voxlens \
+    VOX_PYTHON=/usr/local/bin/python \
+    PYTHONPATH=/opt/voxlens/src
+
+COPY --chown=airflow:airflow pyproject.toml README.md /opt/voxlens/
+COPY --chown=airflow:airflow src /opt/voxlens/src
+COPY --chown=airflow:airflow configs /opt/voxlens/configs
+COPY --chown=airflow:airflow scripts /opt/voxlens/scripts
+COPY --chown=airflow:airflow sql /opt/voxlens/sql
+COPY --chown=airflow:airflow airflow/dags /opt/voxlens/airflow/dags
+
+RUN pip install --no-cache-dir --no-input -e "/opt/voxlens[ml]"
+
+WORKDIR /opt/voxlens

@@ -53,5 +53,46 @@ services:
       retries: 30
       start_period: 120s
 
+  airflow-webserver:
+    build:
+      context: .
+      dockerfile: Dockerfile.airflow
+    profiles: ["airflow"]
+    container_name: voc-airflow-webserver
+    command: webserver
+    environment: &airflow-env
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg://${POSTGRES_USER:-voc}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD not set - copy .env.example to .env}@postgres:5432/airflow
+      AIRFLOW__CORE__EXECUTOR: SequentialExecutor
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/voxlens/airflow/dags
+      AIRFLOW__WEBSERVER__SECRET_KEY: ${AIRFLOW_SECRET_KEY:-dev-only-change-me}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-voc}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD not set - copy .env.example to .env}@postgres:5432/${POSTGRES_DB:-voc}
+      MLFLOW_TRACKING_URI: sqlite:////opt/voxlens/mlflow.db
+    volumes: &airflow-volumes
+      - ./airflow/dags:/opt/voxlens/airflow/dags
+      - ./data:/opt/voxlens/data
+      - ./configs:/opt/voxlens/configs:ro
+      - ./models:/opt/voxlens/models:ro
+      - ./results:/opt/voxlens/results
+      - ./eval:/opt/voxlens/eval
+    ports:
+      - "${AIRFLOW_PORT:-8080}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  airflow-scheduler:
+    build:
+      context: .
+      dockerfile: Dockerfile.airflow
+    profiles: ["airflow"]
+    container_name: voc-airflow-scheduler
+    command: scheduler
+    environment: *airflow-env
+    volumes: *airflow-volumes
+    depends_on:
+      postgres:
+        condition: service_healthy
+
 volumes:
   pgdata:

@@ -18,7 +18,8 @@ Spec: [`docs/PRD.md`](docs/PRD.md). Flow: [`flow.md`](flow.md). Decisions: [`dec
 | 7 Aspects | code + DB done; gold draft awaiting owner review | 16-aspect taxonomy; spaCy `en_core_web_sm` 3.8.0 + PhraseMatcher; DistilBERT per aspect sentence. 5,000 reviews → 7,111 aspect rows (3,125 reviews) loaded idempotently into Postgres. Draft 100-sentence gold: P 0.8929 / R 1.0 / F1 0.9434, sentiment 1.0 — **circular until you correct the labels**. |
 | 8 API | done (container build pending Docker disk move) | FastAPI: `/health`, `/v1/models`, `/v1/predict`, `/v1/predict/batch`, `/v1/stats/sentiment-trend`, `/v1/stats/top-aspects`, `/v1/ask`. Models load once at startup; request-id + JSON logs; parameterised SQL; every predict written to `api_requests`. Measured load test: p50 223 / p95 240 / p99 249 ms, 0/200 errors (`results/api_load_test.md`). |
 | 9 RAG | done (owner review pending) | 200k stratified MiniLM embeddings in pgvector + HNSW; top-20 to keep-8 retrieval; whitelisted SQL router for analytical questions; strict grounded JSON with citations + abstention; `/v1/ask`. Gold: 20 analytical (100% numeric match to independent SQL), 30 qualitative (hit@8 96.7%, faithfulness 93.1%), 10 unanswerable (80% abstained). Owner must review `eval/rag_gold.jsonl` and spot-check 20 answers. `results/rag_eval.md`. |
-| 10–12 | in progress | Airflow + drift, React frontend, final packaging |
+| 10 Airflow + drift | done locally (image build pending Docker disk move) | `voc_daily` DAG: check -> clean -> load -> score -> aspects -> embed -> drift, retries=2. Deterministic normal/drifted incoming batches; Evidently 0.7.23 report on five features + `drift_reports` row. Measured: normal `drift_detected=False` (share 0.0), drifted batch `True` (share 0.6); all DAG task commands ran locally and re-runs inserted 0 rows. Airflow 2.11.2 image is profile-gated. `docs/decisions/phase10_orchestration.md`. |
+| 11–12 | in progress | React frontend, final packaging |
 
 Row counts come from `make ingest` / `clean` / `splits` / `db-load` runs (2026-10-27/29). Benchmarks are in the CSV (measured, not estimated).
 
@@ -68,6 +69,8 @@ notebooks/   eda.ipynb
 | `make aspects-extract` `aspects-load` `aspects-gold` `aspects-eval` | Phase 7 aspect extraction, DB load, gold draft, scoring |
 | `make api-run` `api-test` `api-load` | Phase 8 API server, contract tests, measured latency |
 | `make rag-embed` `rag-gold` `rag-eval` `rag-test` | Phase 9 embeddings + HNSW, gold set, evaluation, tests |
+| `make incoming-generate` `drift-reference` `drift-run` `phase10-test` | Phase 10 incoming batches, drift reference/run, tests |
+| `make airflow-up` `airflow-db` | Phase 10 Airflow containers (after the Docker disk move) |
 
 Phase 7 also needs the spaCy model (not on PyPI as a normal dep):
 

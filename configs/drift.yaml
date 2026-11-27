@@ -1,0 +1,8 @@
+drift_share_threshold: 0.5
+column_drift_threshold: 0.5
+columns:
+  text_length: numerical
+  word_count: numerical
+  non_ascii_share: numerical
+  confidence: numerical
+  predicted_label: categorical

@@ -183,5 +183,29 @@ def build(
         conn.close()
 
 
+@app.command("incoming")
+def incoming(
+    parquet: Annotated[Path, typer.Option()] = Path("data/processed/incoming_clean.parquet"),
+    batch_size: Annotated[int, typer.Option()] = 256,
+    device: Annotated[str | None, typer.Option()] = None,
+) -> None:
+    """Embed new reviews only (no resampling, no index rebuild)."""
+    frame = pd.read_parquet(parquet)
+    if "review_id" not in frame.columns:
+        raise ValueError("incoming parquet missing review_id")
+    conn = psycopg.connect(database_url())
+    try:
+        done = existing_ids(conn)
+        todo = frame[~frame["review_id"].isin(done)]
+        print(f"incoming={len(frame)} existing={len(done)} to_embed={len(todo)}")
+        if len(todo):
+            model = load_embedder(device)
+            vectors = encode(model, todo["text"].fillna("").tolist(), batch_size)
+            attempted = insert_embeddings(conn, todo["review_id"].tolist(), vectors)
+            print(f"inserted/attempted={attempted}")
+    finally:
+        conn.close()
+
+
 if __name__ == "__main__":
     app()

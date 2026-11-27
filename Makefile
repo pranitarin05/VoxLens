@@ -186,3 +186,29 @@ rag-eval:
 ## Phase 9: RAG unit + DB integration tests
 rag-test:
 	$(VENV_PY) -m pytest -q tests/test_phase9_rag.py
+
+.PHONY: incoming-generate drift-reference drift-run airflow-up airflow-db phase10-test
+
+## Phase 10: create normal + deliberately drifted incoming batches
+incoming-generate:
+	$(VENV_PY) -m voc.data.incoming generate --n 300
+
+## Phase 10: score a validation sample as the drift reference
+drift-reference:
+	$(VENV_PY) -m voc.monitoring.drift prepare-reference
+
+## Phase 10: compare the prepared incoming batch with the reference
+drift-run:
+	$(VENV_PY) -m voc.monitoring.drift run --current-parquet data/processed/incoming_clean.parquet
+
+## Phase 10: start Airflow (needs the image built after the Docker disk move)
+airflow-up:
+	docker compose --profile airflow up -d --build airflow-scheduler airflow-webserver
+
+## Phase 10: create the Airflow metadata DB on an existing Postgres volume
+airflow-db:
+	docker compose exec postgres createdb -U $(POSTGRES_USER:-voc) airflow || true
+
+## Phase 10: orchestration + drift tests
+phase10-test:
+	$(VENV_PY) -m pytest -q tests/test_phase10_monitoring.py

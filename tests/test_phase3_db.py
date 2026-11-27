@@ -64,14 +64,18 @@ def test_analytics_execute_without_error(conn: Connection) -> None:
 
 @pytest.mark.integration
 def test_counts_match_parquet_when_loaded(conn: Connection) -> None:
-    """Acceptance: if reviews table is loaded, counts equal parquet counts."""
+    """Acceptance: the loaded base corpus equals reviews.parquet counts.
+
+    Phase 10 adds rows with split='incoming'; they are deliberately outside the
+    base corpus and are checked by their own idempotency tests.
+    """
     import pandas as pd
 
     parquet = ROOT / "data" / "processed" / "reviews.parquet"
     if not parquet.exists():
         pytest.skip("reviews.parquet not present")
     with conn.cursor() as cur:
-        cur.execute("SELECT COUNT(*) FROM reviews")
+        cur.execute("SELECT COUNT(*) FROM reviews WHERE split <> 'incoming'")
         db_reviews = cur.fetchone()[0]
     if db_reviews == 0:
         pytest.skip("reviews table empty — run make db-load first")

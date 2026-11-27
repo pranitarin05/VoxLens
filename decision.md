@@ -189,6 +189,16 @@ Rules: never rewrite history; append new decisions; only measured facts.
 
 ---
 
+## D24 - 2026-11-27 - Orchestration and drift (Phase 10)
+
+- **Choice:** `voc_daily` Airflow DAG with the seven PRD tasks, `retries=2`, daily/manual schedule. All task commands are idempotent CLIs: incoming files are never overwritten, Postgres loads use `ON CONFLICT DO NOTHING`, scoring/embeddings skip existing rows, and drift reports are unique per `(window_start, window_end)`. Airflow pinned to 2.11.2 in its own image behind the `airflow` Compose profile (3.x was not chosen to avoid DAG-API churn).
+- **Monitoring:** Evidently 0.7.23 compares a 2,000-row validation reference with the incoming batch on text length, word count, non-ASCII share, predicted label and confidence; thresholds live in `configs/drift.yaml`. A pandas-3 shim restores one legacy helper Evidently still imports.
+- **Measured:** 600 normal+drifted rows loaded (rerun 0), then a stronger drift batch brought the total to 900; 900 predictions, 4,082 aspects, 900 embeddings (all reruns inserted 0). Normal batch: `drift_detected=False`, share 0.0. Drifted batch: `drift_detected=True`, share 0.6 (text length 8.9, word count 7.0, non-ASCII 30.0 normalized distance).
+- **Consequence:** every DAG task command was executed locally and the DAG structure is covered by AST tests; the Airflow image/UI is not built while the Docker disk move (D6) is pending, so no Airflow run is claimed.
+- **Status:** decided; full container DAG run pending Docker disk move.
+
+---
+
 ## Open items (tracked, not decisions yet)
 
 | Item | Needed by | Status |
