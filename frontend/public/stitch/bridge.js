@@ -4,6 +4,7 @@
   const page = location.pathname.split("/").pop() || "index.html";
 
   const routes = {
+    home: "home.html",
     overview: "overview.html",
     aspects: "aspects.html",
     "ask-rag-sql": "ask.html",
@@ -101,6 +102,11 @@
   });
   document.addEventListener("keydown", (event) => {
     if (!(event.metaKey || event.ctrlKey)) return;
+    if (event.key === "0") {
+      event.preventDefault();
+      location.href = "/stitch/home.html";
+      return;
+    }
     const index = Number(event.key) - 1;
     const target = ["overview", "aspects", "ask-rag-sql", "models", "drift-monitoring", "live-demo"][index];
     if (target) {

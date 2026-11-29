@@ -3,6 +3,7 @@
 # ruff: noqa: E501
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -75,27 +76,31 @@ MODELS_BODY = """<section class="p-space-lg rounded-xl bg-surface-container-low 
 <tbody id="model-rows" class="divide-y divide-surface-container-highest"><tr><td colspan="9" class="py-4 px-space-md text-outline">Loading…</td></tr></tbody></table>
 </section>"""
 
+HOME_LINK = (
+    '<a class="flex items-center justify-between px-space-md py-space-sm rounded '
+    "text-on-surface-variant hover:bg-surface-container hover:text-on-surface "
+    'transition-colors font-body-md text-body-md group" data-path="home" href="#">'
+    '<div class="flex items-center gap-space-sm">'
+    '<span class="material-symbols-outlined text-[18px] text-outline group-hover:text-primary '
+    'transition-colors">space_dashboard</span><span>Home</span></div>'
+    '<span class="font-label-xs text-label-xs text-outline opacity-70">⌘0</span></a>'
+)
+
 HUB = """<!DOCTYPE html><html class="dark" lang="en"><head><meta charset="utf-8"/>
+<meta http-equiv="refresh" content="0; url=/stitch/overview.html"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>VoxLens - live screens</title><script src="/stitch/tailwind.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
 <style>body{background:#0f131c;color:#dfe2ef;font-family:Inter,sans-serif}</style></head>
-<body class="min-h-screen p-10"><h1 class="text-3xl font-semibold mb-2">VoxLens live UI</h1>
-<p class="text-slate-400 mb-8 font-mono text-sm">Stitch design  /  connected to FastAPI at /api</p>
-<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-5xl">
-<a class="p-5 rounded-lg bg-slate-900 border border-slate-700 hover:border-indigo-400" href="/stitch/home.html">00 / Product home</a>
-<a class="p-5 rounded-lg bg-slate-900 border border-slate-700 hover:border-indigo-400" href="/stitch/overview.html">01 / Overview telemetry</a>
-<a class="p-5 rounded-lg bg-slate-900 border border-slate-700 hover:border-indigo-400" href="/stitch/aspects.html">02 / Aspect explorer</a>
-<a class="p-5 rounded-lg bg-slate-900 border border-slate-700 hover:border-indigo-400" href="/stitch/ask.html">03 / Ask (RAG + SQL)</a>
-<a class="p-5 rounded-lg bg-slate-900 border border-slate-700 hover:border-indigo-400" href="/stitch/models.html">04 / Model comparison</a>
-<a class="p-5 rounded-lg bg-slate-900 border border-slate-700 hover:border-indigo-400" href="/stitch/drift.html">05 / Drift monitoring</a>
-<a class="p-5 rounded-lg bg-slate-900 border border-slate-700 hover:border-indigo-400" href="/stitch/demo.html">06 / Live demo</a>
-</div></body></html>"""
+<body class="min-h-screen p-10"><p class="font-mono text-sm text-slate-400">
+Redirecting to <a class="text-primary" href="/stitch/overview.html">VoxLens dashboard</a>…</p>
+<script>location.replace('/stitch/overview.html');</script></body></html>"""
 
 
 def inject(text: str) -> str:
     text = text.replace("https://cdn.tailwindcss.com", "/stitch/tailwind.js")
     text = text.replace('onclick="scoreReview()"', "")
+    text = re.sub(r"(<nav[^>]*>)", r"\1" + HOME_LINK, text, count=1)
     if BRIDGE in text:
         return text
     return text.replace("</body>", f"{BRIDGE}</body>")

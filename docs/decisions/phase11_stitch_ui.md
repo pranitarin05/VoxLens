@@ -17,7 +17,9 @@ asked for them to be used instead of the earlier hand-written SPA layouts.
 | `models.html` | 04 Models | `/v1/model-comparison` with dataset selector |
 | `drift.html` | 05 Drift | `/v1/drift/latest` status, share, counts and per-column scores |
 | `demo.html` | 06 Live demo | `/v1/models`, `POST /v1/predict`, probability bars and aspect chips |
-| `index.html` | screen index | links to all screens |
+| `index.html` | redirect | old link now redirects to `overview.html` |
+| `/` (Vite + nginx) | direct landing | 302 to `overview.html`; no intermediate link page |
+| sidebar `Home` | all screens | keyboard ⌘/Ctrl+0, data-path `home` |
 
 `bridge.js` is a single shared script that handles sidebar navigation (click and
 ⌘/Ctrl+1..6), the header health/model strip, and all API calls. The Tailwind

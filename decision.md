@@ -227,6 +227,14 @@ Rules: never rewrite history; append new decisions; only measured facts.
 
 ---
 
+## D28 - 2026-11-28 - Direct dashboard landing and persistent sidebar
+
+- **Choice:** remove the intermediate screen index: `/` and `/stitch/index.html` now redirect to `/stitch/overview.html`. Every Stitch screen carries a Home item in the sidebar (alongside Overview, Aspects, Ask, Models, Drift and Live demo), with ⌘/Ctrl+0 shortcut; the old screen links remain available through that sidebar.
+- **Measured:** Vite root returned 302 `Location: /stitch/overview.html`, old hub redirected, and all six main screens contained `data-path="home"`. `npm run lint` and 5 Vitest tests passed.
+- **Status:** decided.
+
+---
+
 ## Open items (tracked, not decisions yet)
 
 | Item | Needed by | Status |

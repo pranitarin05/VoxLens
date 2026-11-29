@@ -86,7 +86,7 @@ The owner-supplied Stitch screens are served from `frontend/public/stitch/` and
 wired to the API by `bridge.js`. Start the API (`make api-run`) and then
 `make stitch-serve`:
 
-- Index: `http://127.0.0.1:5173/stitch/index.html`
+- Direct dashboard: `http://127.0.0.1:5173/` (redirects to Overview; the old `/stitch/index.html` also redirects)
 - 01 Overview: `http://127.0.0.1:5173/stitch/overview.html`
 - 02 Aspects: `http://127.0.0.1:5173/stitch/aspects.html`
 - 03 Ask: `http://127.0.0.1:5173/stitch/ask.html`
